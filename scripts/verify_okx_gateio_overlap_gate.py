@@ -110,6 +110,9 @@ def fetch_json(url: str, opener=None, timeout: int = TIMEOUT_SECONDS) -> tuple[A
     except (URLError, TimeoutError, OSError) as exc:
         metadata["error"] = f"{type(exc).__name__}: {exc}"
         raw = b""
+    except Exception as exc:
+        metadata["error"] = f"{type(exc).__name__}: {exc}"
+        raw = b""
     finally:
         metadata["latency_ms"] = round((time.monotonic() - start) * 1000, 1)
     if raw:
@@ -292,7 +295,7 @@ def funding_coverage(rows: list[dict], start_ms: int, end_ms: int,
     duplicates = 0
     unaligned = 0
     for row in sorted(rows, key=lambda r: r["time"]):
-        if not (start_ms <= row["time"] <= end_ms):
+        if not (start_ms - tolerance <= row["time"] <= end_ms + tolerance):
             continue
         best = None
         best_delta = None
@@ -398,8 +401,8 @@ def daily_dispersion_series(funding: dict[str, dict[str, list[dict]]], start_utc
                 continue
             dispersion, _means = dispersion_from_venue_histories(
                 histories,
-                ws_ms,
-                st_ms,
+                utc_iso(ws_ms),
+                utc_iso(st_ms),
                 minimum_venues=ANCHOR_PARAMS["minimum_eligible_venues"],
                 max_staleness_hours=float(lookback_hours),
             )

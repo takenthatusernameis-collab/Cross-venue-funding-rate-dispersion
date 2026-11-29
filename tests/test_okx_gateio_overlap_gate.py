@@ -132,12 +132,12 @@ class PrerequisiteTests(unittest.TestCase):
         self.assertFalse(prereq["threshold_rule"]["fallback_allowed"])
 
     def test_missing_exit_candle_fails_executable_price_gate(self):
-        funding = {u: {"OKX": _funding_8h("2026-08-01T00:00:00Z", 130, 0.0001),
-                       "Gate.io": _funding_8h("2026-08-01T00:00:00Z", 130, 0.0002)}
+        funding = {u: {"OKX": _funding_8h("2026-08-01T00:00:00Z", 210, 0.0001),
+                       "Gate.io": _funding_8h("2026-08-01T00:00:00Z", 210, 0.0002)}
                    for u in gate.UNDERLYINGS}
         start, end = "2026-09-01T00:00:00Z", "2026-10-05T23:00:00Z"
         daily = gate.daily_dispersion_series(funding, start, end, 24)
-        candles = self._candles(40, "2026-08-01T00:00:00Z")
+        candles = self._candles(70, "2026-08-01T00:00:00Z")
         # Remove the exit candle of the 2026-10-05 signal on one leg.
         exit_ms = _ms("2026-10-06T23:00:00Z")
         candles["BTC"]["Gate.io"].pop(exit_ms, None)

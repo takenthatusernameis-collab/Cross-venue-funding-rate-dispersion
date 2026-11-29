@@ -10,7 +10,7 @@
   "date_utc": "2026-11-29",
   "started_at_utc": "2026-11-29T02:35:00Z",
   "completed_at_utc": "2026-11-29T02:35:00Z",
-  "last_updated_utc": "2026-11-29T02:35:00Z",
+  "last_updated_utc": "2026-11-29T10:29:23.002108Z",
   "grid_config_sha256": "6be218bc84bf118cf67c238ad1c13ef1e445658db3b1346cd64ccaccc7aa5f07",
   "purpose": "Preregistration only: freeze a separately versioned OKX|Gate.io USDT-perpetual cross-venue funding-dispersion estimand before any signal, ledger or outcome is computed. It is registered because the verified OKX|Gate.io settled-funding intersection (93.6667 days) clears the 90-day exploratory observation floor that OKX|Binance structurally cannot. It changes no frozen confirmatory rule and computes no result.",
   "preregistration": {
@@ -119,7 +119,7 @@
   ],
   "implementation_gate_result": "NOT_RUN - preregistration only; no producer run, no independent audit, no real-data ledger exists for this version",
   "conclusion": "EXPLORATORY_ONLY / INCONCLUSIVE for inference. This manifest freezes the OKX|Gate.io estimand, its frozen FVD053 anchor values, cost assumptions, exclusion rules and observed source coverage before any calculation. The 93.6667-day funding intersection is a source-feasibility finding only, not a data-gate clearance, not a backtest and not a performance claim. The confirmatory BLOCKED_DATA_GATE status and FVD001-FVD108/FVD053 are untouched.",
-  "next_step": "Producer phase of FVD-EXPLORATORY-006: fetch and verify OKX 1h candles plus settled funding over the full 2026-08-26T16:00Z..2026-11-28T08:00Z intersection, evaluate executable-price and 30-prior-observation eligibility without relaxing the >=90-date lookback or no-fallback rule, and only then run the frozen FVD053 anchor as a descriptive ledger with independent audit. Report observed dates, settlements, venue pairs, costs and uncertainty limits; keep EXPLORATORY_ONLY/INCONCLUSIVE and compute no performance claim before the audit.",
+  "next_step": "Run the frozen FVD053 anchor on the OKX|Gate.io pair as a descriptive exploratory ledger with an independent audit. The existing scripts/run_fvd053_anchor.py supports only Hyperliquid|OKX, so add a bounded venue-pair-parameterised producer (or a new OKX|Gate.io producer) that reuses the verification-series digests, keeps every frozen FVD053 parameter, the 90-date lookback, 30-observation minimum and no-fallback rule unchanged, and reports skipped_missing_candles, skipped_missing_funding, threshold-eligibility counts and cost sensitivity with status EXPLORATORY_ONLY/INCONCLUSIVE and no performance claim before the audit.",
   "source_code_hashes": {
     "scripts/probe_gateio_funding_depth.py": "9c4e3d9d210940af9cb593425b8ebf8fb125c2b45bd47f77eb477dbf350fd912",
     "scripts/probe_historical_overlap.py": "606f07bb27b1b9f4e1a723b8ac42acac7f9741dd6000d6968218a37047acfa09"
@@ -137,6 +137,10 @@
     {
       "path": "research_state/historical_overlap_probe_46214988871_attempt_1.json",
       "sha256": "a72f037faa7e9d062f427681f2cacd31de51fcc46cc0cf8a163ff2423ae7e02c"
+    },
+    {
+      "path": "research_state/fvd_exploratory_006_coverage_gate_2026-11-29.json",
+      "sha256": "75c3fe6a68a7bc8704c44c2fe44637565846cc09aeaafa1e625b4daadc789e61"
     }
   ],
   "caveats": [
@@ -147,6 +151,41 @@
     "Gate.io settled-funding timestamps carry a few seconds of jitter (observed max 4s) and must be applied at their actual settlement times, not snapped or forward-filled.",
     "Gate.io documents a 180-day funding `from` limit, so deeper Gate.io funding history was not requested; the producer must not assume availability beyond the observed window.",
     "The sample is availability-selected and survivorship-limited, not market-cap representative, and no sealed holdout exists.",
-    "OKX 1h candle coverage over the full intersection has not yet been retrieved in a single artifact; the producer must verify it before computing any signal."
-  ]
+    "OKX 1h candle coverage over the full intersection has not yet been retrieved in a single artifact; the producer must verify it before computing any signal.",
+    "Producer-prerequisite evidence appended 2026-11-29T10:35:00Z: research_state/fvd_exploratory_006_coverage_gate_2026-11-29.json (sha256 75c3fe6a68a7bc8704c44c2fe44637565846cc09aeaafa1e625b4daadc789e61) shows OKX and Gate.io settled-funding completeness (282/282 expected settlements per symbol), 1h candle completeness (2273/2273 hours per symbol, 0 gaps, 0 duplicates), 63 threshold-eligible dates with both-leg entry/exit prices, and contract identity still CANDIDATE_NOT_VERIFIED. The earlier coverage_summary.okx_candle_coverage_status=NOT_YET_RETRIEVED is superseded by this appendix; no preregistered parameter or rule changed and no signal/outcome was computed."
+  ],
+  "post_registration_evidence": {
+    "recorded_at_utc": "2026-11-29T10:35:00Z",
+    "artifact": "research_state/fvd_exploratory_006_coverage_gate_2026-11-29.json",
+    "sha256": "75c3fe6a68a7bc8704c44c2fe44637565846cc09aeaafa1e625b4daadc789e61",
+    "run_type": "fvd_exploratory_006_coverage_gate",
+    "supersedes_note": "This appendix records producer-prerequisite evidence obtained after the 2026-11-29T02:35:00Z preregistration. It does not rewrite the preregistered estimand, anchor parameters, threshold rule or cost assumptions; the earlier coverage_summary and data_gate_result fields are preserved as the preregistration vintage.",
+    "gate_results": {
+      "funding_completeness_gate": "PASS",
+      "candle_completeness_gate": "PASS",
+      "threshold_history_gate": "PASS",
+      "executable_price_gate": "PASS",
+      "contract_identity_gate": "CANDIDATE_NOT_VERIFIED"
+    },
+    "threshold_eligible_dates": 63,
+    "dates_with_both_leg_entry_exit_prices": 63,
+    "dates_evaluated": 94,
+    "dates_with_dispersion": 93,
+    "funding_window_utc": [
+      "2026-08-26T16:00:00Z",
+      "2026-11-28T08:00:00Z"
+    ],
+    "candle_window_utc": [
+      "2026-08-26T16:00:00Z",
+      "2026-11-29T08:00:00Z"
+    ],
+    "okx_candle_coverage_status": "VERIFIED_0_MISSING_HOURS_2273_OF_2273_PER_SYMBOL",
+    "signal_computed": false,
+    "backtest_completed": false,
+    "performance_metrics_computed": false,
+    "anchor_exercised": false,
+    "producer_script_sha256": {
+      "scripts/verify_okx_gateio_overlap_gate.py": "9bff639810bc87439c051429a72d6677883cf7df56140e394d42f19c8d888028"
+    }
+  }
 }

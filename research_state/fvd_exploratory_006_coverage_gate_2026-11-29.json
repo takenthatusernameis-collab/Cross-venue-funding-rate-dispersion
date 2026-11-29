@@ -1,0 +1,1983 @@
+{
+  "anchor_exercised": false,
+  "anchor_prerequisites": {
+    "date_detail": [
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-09-26",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-09-27",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-09-28",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-09-29",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-09-30",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-01",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-02",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-03",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-04",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-05",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-06",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-07",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-08",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-09",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-10",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-11",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-12",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-13",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-14",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-15",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-16",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-17",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-18",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-19",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-20",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-21",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-22",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-23",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-24",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-25",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-26",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-27",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-28",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-29",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-30",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-10-31",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-01",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-02",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-03",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-04",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-05",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-06",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-07",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-08",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-09",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-10",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-11",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-12",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-13",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-14",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-15",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-16",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-17",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-18",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-19",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-20",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-21",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-22",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-23",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-24",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-25",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-26",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      },
+      {
+        "both_leg_entry_exit_prices_available": true,
+        "date_utc": "2026-11-27",
+        "missing_prices": [],
+        "threshold_eligible_underlyings": 4
+      }
+    ],
+    "dates_evaluated": 94,
+    "dates_with_both_leg_entry_exit_prices": 63,
+    "dates_with_dispersion": 93,
+    "threshold_eligible_dates": 63,
+    "threshold_eligible_underlying_dates": 252,
+    "threshold_rule": {
+      "current_date_excluded": true,
+      "fallback_allowed": false,
+      "lookback_days": 90,
+      "minimum_observations": 30,
+      "percentile": 80,
+      "quantile": "linear/type-7"
+    }
+  },
+  "backtest_completed": false,
+  "candle_coverage": {
+    "AVAX": {
+      "Gate.io": {
+        "duplicate_rows": 0,
+        "expected_hour_slots": 2273,
+        "first_observed_utc": "2026-08-26T16:00:00Z",
+        "last_observed_utc": "2026-11-29T08:00:00Z",
+        "missing_hour_slots": 0,
+        "missing_hour_timestamps_utc": [],
+        "missing_hours_truncated": false,
+        "observed_hour_slots": 2273,
+        "rows_in_window": 2273,
+        "window_end_utc": "2026-11-29T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      },
+      "OKX": {
+        "duplicate_rows": 0,
+        "expected_hour_slots": 2273,
+        "first_observed_utc": "2026-08-26T16:00:00Z",
+        "last_observed_utc": "2026-11-29T08:00:00Z",
+        "missing_hour_slots": 0,
+        "missing_hour_timestamps_utc": [],
+        "missing_hours_truncated": false,
+        "observed_hour_slots": 2273,
+        "rows_in_window": 2273,
+        "window_end_utc": "2026-11-29T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      }
+    },
+    "BTC": {
+      "Gate.io": {
+        "duplicate_rows": 0,
+        "expected_hour_slots": 2273,
+        "first_observed_utc": "2026-08-26T16:00:00Z",
+        "last_observed_utc": "2026-11-29T08:00:00Z",
+        "missing_hour_slots": 0,
+        "missing_hour_timestamps_utc": [],
+        "missing_hours_truncated": false,
+        "observed_hour_slots": 2273,
+        "rows_in_window": 2273,
+        "window_end_utc": "2026-11-29T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      },
+      "OKX": {
+        "duplicate_rows": 0,
+        "expected_hour_slots": 2273,
+        "first_observed_utc": "2026-08-26T16:00:00Z",
+        "last_observed_utc": "2026-11-29T08:00:00Z",
+        "missing_hour_slots": 0,
+        "missing_hour_timestamps_utc": [],
+        "missing_hours_truncated": false,
+        "observed_hour_slots": 2273,
+        "rows_in_window": 2273,
+        "window_end_utc": "2026-11-29T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      }
+    },
+    "ETH": {
+      "Gate.io": {
+        "duplicate_rows": 0,
+        "expected_hour_slots": 2273,
+        "first_observed_utc": "2026-08-26T16:00:00Z",
+        "last_observed_utc": "2026-11-29T08:00:00Z",
+        "missing_hour_slots": 0,
+        "missing_hour_timestamps_utc": [],
+        "missing_hours_truncated": false,
+        "observed_hour_slots": 2273,
+        "rows_in_window": 2273,
+        "window_end_utc": "2026-11-29T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      },
+      "OKX": {
+        "duplicate_rows": 0,
+        "expected_hour_slots": 2273,
+        "first_observed_utc": "2026-08-26T16:00:00Z",
+        "last_observed_utc": "2026-11-29T08:00:00Z",
+        "missing_hour_slots": 0,
+        "missing_hour_timestamps_utc": [],
+        "missing_hours_truncated": false,
+        "observed_hour_slots": 2273,
+        "rows_in_window": 2273,
+        "window_end_utc": "2026-11-29T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      }
+    },
+    "SOL": {
+      "Gate.io": {
+        "duplicate_rows": 0,
+        "expected_hour_slots": 2273,
+        "first_observed_utc": "2026-08-26T16:00:00Z",
+        "last_observed_utc": "2026-11-29T08:00:00Z",
+        "missing_hour_slots": 0,
+        "missing_hour_timestamps_utc": [],
+        "missing_hours_truncated": false,
+        "observed_hour_slots": 2273,
+        "rows_in_window": 2273,
+        "window_end_utc": "2026-11-29T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      },
+      "OKX": {
+        "duplicate_rows": 0,
+        "expected_hour_slots": 2273,
+        "first_observed_utc": "2026-08-26T16:00:00Z",
+        "last_observed_utc": "2026-11-29T08:00:00Z",
+        "missing_hour_slots": 0,
+        "missing_hour_timestamps_utc": [],
+        "missing_hours_truncated": false,
+        "observed_hour_slots": 2273,
+        "rows_in_window": 2273,
+        "window_end_utc": "2026-11-29T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      }
+    }
+  },
+  "candle_series_digests": {
+    "AVAX": {
+      "Gate.io": {
+        "first_time_utc": "2026-08-26T16:00:00Z",
+        "last_time_utc": "2026-11-29T08:00:00Z",
+        "row_count": 2273,
+        "sha256": "e00ff6ae48c737fc3eea04e0d72181f508087e4a257e033647b5d4e9892450df"
+      },
+      "OKX": {
+        "first_time_utc": "2026-08-26T16:00:00Z",
+        "last_time_utc": "2026-11-29T08:00:00Z",
+        "row_count": 2273,
+        "sha256": "9998642c92151f54304207b36d78d443e7ec68608355c16791d9c641449246c4"
+      }
+    },
+    "BTC": {
+      "Gate.io": {
+        "first_time_utc": "2026-08-26T16:00:00Z",
+        "last_time_utc": "2026-11-29T08:00:00Z",
+        "row_count": 2273,
+        "sha256": "a3a10a7614f5c029ce7b0456f001ce5995a4709c3ee8f730bcfc84bd08e9dedc"
+      },
+      "OKX": {
+        "first_time_utc": "2026-08-26T16:00:00Z",
+        "last_time_utc": "2026-11-29T08:00:00Z",
+        "row_count": 2273,
+        "sha256": "7ad8f72b6ca40596c496211b952c4625ba54672821dd59012f15f292fceee171"
+      }
+    },
+    "ETH": {
+      "Gate.io": {
+        "first_time_utc": "2026-08-26T16:00:00Z",
+        "last_time_utc": "2026-11-29T08:00:00Z",
+        "row_count": 2273,
+        "sha256": "cfc282e853330303f6e1065bbaff555e284f09dd46fa9b0af5111146f489d5cd"
+      },
+      "OKX": {
+        "first_time_utc": "2026-08-26T16:00:00Z",
+        "last_time_utc": "2026-11-29T08:00:00Z",
+        "row_count": 2273,
+        "sha256": "8823378fc7966ba79750da80d2447ca6d98ac77ba5f883bdc243fc5060e305c0"
+      }
+    },
+    "SOL": {
+      "Gate.io": {
+        "first_time_utc": "2026-08-26T16:00:00Z",
+        "last_time_utc": "2026-11-29T08:00:00Z",
+        "row_count": 2273,
+        "sha256": "48a472c6c10c339d432785f6441752d9c7944b5580e676cd3ce2632acc2769ef"
+      },
+      "OKX": {
+        "first_time_utc": "2026-08-26T16:00:00Z",
+        "last_time_utc": "2026-11-29T08:00:00Z",
+        "row_count": 2273,
+        "sha256": "8e81ba98ef09683b966c01281f7f1f363caa66e0dd927c55ead5638611a2e84e"
+      }
+    }
+  },
+  "conclusion": "Coverage and prerequisite evaluation only. No signal, selection, ledger, funding cash flow or performance metric is computed here. Contract identity remains metadata-corroborated candidate level. The confirmatory BLOCKED_DATA_GATE status is preserved.",
+  "confirmatory_status_preserved": "BLOCKED_DATA_GATE",
+  "contract_identity_evidence_level": "metadata_corroborated_candidate",
+  "contract_identity_verified": false,
+  "daily_dispersion_series": {
+    "2026-08-26": {
+      "AVAX": null,
+      "BTC": null,
+      "ETH": null,
+      "SOL": null
+    },
+    "2026-08-27": {
+      "AVAX": 1.010233338125509e-05,
+      "BTC": 5.822909585952315e-06,
+      "ETH": 4.483848997253959e-05,
+      "SOL": 2.970747831791713e-05
+    },
+    "2026-08-28": {
+      "AVAX": 2.083043571584676e-05,
+      "BTC": 1.9054843049984492e-05,
+      "ETH": 1.3934798065184488e-05,
+      "SOL": 5.5626947413806484e-05
+    },
+    "2026-08-29": {
+      "AVAX": 1.3162117751728243e-05,
+      "BTC": 5.903052632809258e-06,
+      "ETH": 1.0739248276684727e-05,
+      "SOL": 1.0524778262001854e-05
+    },
+    "2026-08-30": {
+      "AVAX": 1.8901936554145842e-06,
+      "BTC": 1.5367363575909254e-05,
+      "ETH": 1.6355821666213884e-05,
+      "SOL": 1.3410713886454866e-05
+    },
+    "2026-08-31": {
+      "AVAX": 2.238926632508241e-05,
+      "BTC": 8.681902775075223e-06,
+      "ETH": 3.219284410671298e-06,
+      "SOL": 2.573662047156257e-06
+    },
+    "2026-09-01": {
+      "AVAX": 1.4161175981352082e-05,
+      "BTC": 9.121024435606509e-07,
+      "ETH": 5.228007069864586e-06,
+      "SOL": 2.4715643901814812e-05
+    },
+    "2026-09-02": {
+      "AVAX": 2.8747045666128937e-05,
+      "BTC": 1.4539896075240505e-05,
+      "ETH": 5.654854088520367e-06,
+      "SOL": 8.903742152175694e-06
+    },
+    "2026-09-03": {
+      "AVAX": 4.379816776925228e-06,
+      "BTC": 1.6552764337960606e-06,
+      "ETH": 4.937070494284025e-06,
+      "SOL": 1.580613121425486e-05
+    },
+    "2026-09-04": {
+      "AVAX": 2.0034692575937516e-06,
+      "BTC": 3.705411712197913e-06,
+      "ETH": 2.0099502101092662e-06,
+      "SOL": 1.467923489083565e-06
+    },
+    "2026-09-05": {
+      "AVAX": 1.4429292682956254e-05,
+      "BTC": 3.394702336451399e-07,
+      "ETH": 4.792525448483566e-06,
+      "SOL": 2.638079129391205e-06
+    },
+    "2026-09-06": {
+      "AVAX": 6.6633831331520764e-06,
+      "BTC": 9.830194668022686e-06,
+      "ETH": 1.6903169358410184e-05,
+      "SOL": 2.7974697946220834e-05
+    },
+    "2026-09-07": {
+      "AVAX": 6.259318447097924e-06,
+      "BTC": 5.503848236598611e-06,
+      "ETH": 4.608498010533105e-06,
+      "SOL": 4.11226069838956e-05
+    },
+    "2026-09-08": {
+      "AVAX": 1.957606313377523e-05,
+      "BTC": 8.061949798074997e-06,
+      "ETH": 5.115514214677543e-06,
+      "SOL": 3.393969388217338e-05
+    },
+    "2026-09-09": {
+      "AVAX": 1.598562260238889e-05,
+      "BTC": 8.190299163753013e-06,
+      "ETH": 8.45176288104858e-07,
+      "SOL": 4.4412062652913654e-05
+    },
+    "2026-09-10": {
+      "AVAX": 3.831238923616574e-05,
+      "BTC": 9.939068577668288e-06,
+      "ETH": 8.436972744835878e-06,
+      "SOL": 1.5490173534307633e-05
+    },
+    "2026-09-11": {
+      "AVAX": 4.099365057564745e-05,
+      "BTC": 1.719253336742639e-05,
+      "ETH": 9.12763265986273e-06,
+      "SOL": 2.64857575309875e-05
+    },
+    "2026-09-12": {
+      "AVAX": 1.932188682341668e-06,
+      "BTC": 1.1094445870105787e-05,
+      "ETH": 3.973208656489352e-06,
+      "SOL": 3.582291260685694e-05
+    },
+    "2026-09-13": {
+      "AVAX": 6.001495139987729e-06,
+      "BTC": 8.378939879974528e-07,
+      "ETH": 2.961460941050927e-06,
+      "SOL": 3.0274298591736096e-06
+    },
+    "2026-09-14": {
+      "AVAX": 9.257638599760191e-06,
+      "BTC": 7.187251654993059e-06,
+      "ETH": 4.2321508100129655e-06,
+      "SOL": 3.0237683931312275e-05
+    },
+    "2026-09-15": {
+      "AVAX": 1.421148132303287e-05,
+      "BTC": 7.119267108979165e-06,
+      "ETH": 8.3359123118375e-06,
+      "SOL": 1.5217530768937268e-05
+    },
+    "2026-09-16": {
+      "AVAX": 4.398441517241437e-06,
+      "BTC": 5.822674435061573e-06,
+      "ETH": 6.774663006940973e-06,
+      "SOL": 8.400745639595602e-06
+    },
+    "2026-09-17": {
+      "AVAX": 4.40965500180833e-06,
+      "BTC": 1.6178154585192123e-05,
+      "ETH": 1.1681776571174304e-05,
+      "SOL": 3.065911197442523e-05
+    },
+    "2026-09-18": {
+      "AVAX": 8.48836029333357e-08,
+      "BTC": 1.4131606493811574e-05,
+      "ETH": 1.5060007350645833e-05,
+      "SOL": 7.752819331462962e-06
+    },
+    "2026-09-19": {
+      "AVAX": 0.0,
+      "BTC": 1.385181603697107e-05,
+      "ETH": 3.316025655348614e-06,
+      "SOL": 0.0
+    },
+    "2026-09-20": {
+      "AVAX": 1.1600093415610422e-05,
+      "BTC": 8.271815025649769e-06,
+      "ETH": 8.460916370079172e-06,
+      "SOL": 0.0
+    },
+    "2026-09-21": {
+      "AVAX": 1.913988184386366e-05,
+      "BTC": 2.0582209081434495e-05,
+      "ETH": 2.9908030976829858e-05,
+      "SOL": 6.507228793365273e-06
+    },
+    "2026-09-22": {
+      "AVAX": 2.5939794195561343e-05,
+      "BTC": 8.815546014419438e-06,
+      "ETH": 8.483838204036114e-06,
+      "SOL": 7.252309114250927e-06
+    },
+    "2026-09-23": {
+      "AVAX": 5.68087444842917e-06,
+      "BTC": 5.524332471795839e-06,
+      "ETH": 3.6645665750520832e-06,
+      "SOL": 7.51165495583308e-08
+    },
+    "2026-09-24": {
+      "AVAX": 1.6748326729958325e-06,
+      "BTC": 1.4219118151687502e-06,
+      "ETH": 1.6609218760624913e-07,
+      "SOL": 1.0440326668845831e-05
+    },
+    "2026-09-25": {
+      "AVAX": 1.710784501436875e-05,
+      "BTC": 1.1611719627918752e-05,
+      "ETH": 2.1228236687125002e-05,
+      "SOL": 1.8002344554741666e-05
+    },
+    "2026-09-26": {
+      "AVAX": 6.989461632445832e-06,
+      "BTC": 1.54147644185e-05,
+      "ETH": 2.0543647635085408e-05,
+      "SOL": 1.3166007485385413e-05
+    },
+    "2026-09-27": {
+      "AVAX": 4.824438669956249e-06,
+      "BTC": 3.1652707869520825e-06,
+      "ETH": 1.6653153316441666e-05,
+      "SOL": 3.2113510141395807e-06
+    },
+    "2026-09-28": {
+      "AVAX": 1.7408530763833376e-06,
+      "BTC": 1.5321782585170835e-05,
+      "ETH": 1.366256197433333e-06,
+      "SOL": 1.3064926476458332e-06
+    },
+    "2026-09-29": {
+      "AVAX": 1.714915434984376e-05,
+      "BTC": 1.3363422425504167e-05,
+      "ETH": 1.6065235412166705e-06,
+      "SOL": 1.3895322042379165e-05
+    },
+    "2026-09-30": {
+      "AVAX": 1.466580357417292e-05,
+      "BTC": 1.3332549831854172e-05,
+      "ETH": 1.2088836824374996e-06,
+      "SOL": 1.104020528488125e-05
+    },
+    "2026-10-01": {
+      "AVAX": 1.5367218214791482e-07,
+      "BTC": 3.5211549273520844e-06,
+      "ETH": 1.2084214425068752e-05,
+      "SOL": 3.9205230210625e-06
+    },
+    "2026-10-02": {
+      "AVAX": 1.7309763066562458e-06,
+      "BTC": 6.372999691108331e-06,
+      "ETH": 1.9749987534958325e-06,
+      "SOL": 8.822992095602083e-06
+    },
+    "2026-10-03": {
+      "AVAX": 7.1025951013395834e-06,
+      "BTC": 1.5231352775172915e-05,
+      "ETH": 2.670632043804167e-06,
+      "SOL": 1.9513032263241664e-05
+    },
+    "2026-10-04": {
+      "AVAX": 1.3400696796979085e-06,
+      "BTC": 9.762899802508333e-06,
+      "ETH": 2.154139822379166e-06,
+      "SOL": 2.1473006241158336e-05
+    },
+    "2026-10-05": {
+      "AVAX": 1.76225619647e-05,
+      "BTC": 8.666228663831246e-06,
+      "ETH": 1.180368628352708e-05,
+      "SOL": 9.917515420564583e-06
+    },
+    "2026-10-06": {
+      "AVAX": 1.356547139685411e-06,
+      "BTC": 1.7005370282254166e-05,
+      "ETH": 1.2547901428858333e-05,
+      "SOL": 1.437317120547916e-06
+    },
+    "2026-10-07": {
+      "AVAX": 4.160703961466672e-06,
+      "BTC": 1.057469123982292e-05,
+      "ETH": 1.3459605063518748e-05,
+      "SOL": 1.9244004491097917e-05
+    },
+    "2026-10-08": {
+      "AVAX": 8.487733109666698e-07,
+      "BTC": 3.833877468462503e-06,
+      "ETH": 6.676976620852082e-06,
+      "SOL": 1.1693396467012503e-05
+    },
+    "2026-10-09": {
+      "AVAX": 5.602081144325002e-06,
+      "BTC": 1.3106256424477082e-05,
+      "ETH": 1.3698889962814584e-05,
+      "SOL": 3.8559361347291656e-06
+    },
+    "2026-10-10": {
+      "AVAX": 3.003677749641665e-06,
+      "BTC": 5.350941672743749e-06,
+      "ETH": 7.547219036614583e-06,
+      "SOL": 1.6595713719654167e-05
+    },
+    "2026-10-11": {
+      "AVAX": 1.3629135389533336e-05,
+      "BTC": 3.0817020520831345e-09,
+      "ETH": 2.753894405899997e-06,
+      "SOL": 2.0671232961202083e-05
+    },
+    "2026-10-12": {
+      "AVAX": 3.7450270428016666e-05,
+      "BTC": 3.595380655041676e-07,
+      "ETH": 1.4728902958535415e-05,
+      "SOL": 1.8441318051218752e-05
+    },
+    "2026-10-13": {
+      "AVAX": 2.6970393932887498e-05,
+      "BTC": 7.936267873793747e-06,
+      "ETH": 5.208535171999999e-07,
+      "SOL": 2.3199754540952085e-05
+    },
+    "2026-10-14": {
+      "AVAX": 8.448517385785185e-06,
+      "BTC": 2.475051880410418e-06,
+      "ETH": 8.53560630188125e-06,
+      "SOL": 2.42543910552875e-05
+    },
+    "2026-10-15": {
+      "AVAX": 3.819243873304769e-05,
+      "BTC": 1.760198026195834e-06,
+      "ETH": 6.646223891385416e-06,
+      "SOL": 1.2386289374541668e-05
+    },
+    "2026-10-16": {
+      "AVAX": 1.9446576338199997e-05,
+      "BTC": 3.489819967583334e-06,
+      "ETH": 2.0922427147708548e-07,
+      "SOL": 3.0579981503904166e-05
+    },
+    "2026-10-17": {
+      "AVAX": 5.703799282187493e-07,
+      "BTC": 1.573167166817917e-05,
+      "ETH": 5.262272630029166e-06,
+      "SOL": 4.968467380729177e-07
+    },
+    "2026-10-18": {
+      "AVAX": 8.436915936347916e-06,
+      "BTC": 9.523193247133333e-06,
+      "ETH": 1.1455213423693746e-05,
+      "SOL": 1.82564560585125e-05
+    },
+    "2026-10-19": {
+      "AVAX": 2.265424346068264e-05,
+      "BTC": 2.387401013879583e-05,
+      "ETH": 1.619376862891458e-05,
+      "SOL": 3.0233855996022918e-05
+    },
+    "2026-10-20": {
+      "AVAX": 1.7056821101722917e-05,
+      "BTC": 9.432675112656253e-06,
+      "ETH": 3.6997497721499986e-06,
+      "SOL": 2.3804556101133334e-05
+    },
+    "2026-10-21": {
+      "AVAX": 2.4867761622062595e-06,
+      "BTC": 1.997096912258337e-06,
+      "ETH": 3.841344477331245e-06,
+      "SOL": 2.67528834926875e-05
+    },
+    "2026-10-22": {
+      "AVAX": 3.664220136165208e-05,
+      "BTC": 8.51342989080625e-06,
+      "ETH": 8.248305443389582e-06,
+      "SOL": 7.917383209304167e-06
+    },
+    "2026-10-23": {
+      "AVAX": 3.4358194995777086e-05,
+      "BTC": 1.9159149922395798e-06,
+      "ETH": 2.8636913598749985e-06,
+      "SOL": 1.9775324665958376e-06
+    },
+    "2026-10-24": {
+      "AVAX": 1.8004270874025e-05,
+      "BTC": 3.894834021289589e-06,
+      "ETH": 4.708555978258335e-06,
+      "SOL": 1.062839300791666e-05
+    },
+    "2026-10-25": {
+      "AVAX": 1.6934795383550002e-05,
+      "BTC": 5.458350676854133e-07,
+      "ETH": 5.789961694747916e-06,
+      "SOL": 4.791200496966667e-06
+    },
+    "2026-10-26": {
+      "AVAX": 2.4215913104390507e-05,
+      "BTC": 9.565453977843755e-06,
+      "ETH": 4.538827866802085e-06,
+      "SOL": 1.1364576327791624e-06
+    },
+    "2026-10-27": {
+      "AVAX": 1.5877122493881484e-05,
+      "BTC": 2.937499999999997e-06,
+      "ETH": 7.73481911762709e-06,
+      "SOL": 2.2892753512604197e-06
+    },
+    "2026-10-28": {
+      "AVAX": 2.784058440837272e-06,
+      "BTC": 2.7758095534854185e-06,
+      "ETH": 5.182609178202083e-06,
+      "SOL": 8.451678394552083e-06
+    },
+    "2026-10-29": {
+      "AVAX": 1.6603473116426156e-05,
+      "BTC": 1.2865687757366665e-05,
+      "ETH": 1.5530262776047916e-05,
+      "SOL": 1.3422599382081251e-05
+    },
+    "2026-10-30": {
+      "AVAX": 5.001420780170832e-06,
+      "BTC": 1.3420625658214585e-05,
+      "ETH": 3.832113191391664e-06,
+      "SOL": 1.1217846910077081e-05
+    },
+    "2026-10-31": {
+      "AVAX": 4.303899977578819e-05,
+      "BTC": 0.0,
+      "ETH": 1.8971802133893753e-05,
+      "SOL": 3.3877185066666664e-06
+    },
+    "2026-11-01": {
+      "AVAX": 2.9606633184125236e-05,
+      "BTC": 9.911709224770906e-07,
+      "ETH": 6.187458552155554e-06,
+      "SOL": 5.081059010999986e-07
+    },
+    "2026-11-02": {
+      "AVAX": 0.0,
+      "BTC": 8.727073091606247e-06,
+      "ETH": 9.734081894695834e-06,
+      "SOL": 0.0
+    },
+    "2026-11-03": {
+      "AVAX": 1.0087505155709259e-05,
+      "BTC": 0.0,
+      "ETH": 1.1710591049541593e-06,
+      "SOL": 1.2531524321037497e-05
+    },
+    "2026-11-04": {
+      "AVAX": 1.666666666666662e-07,
+      "BTC": 1.4987983273183338e-05,
+      "ETH": 7.537555678400001e-06,
+      "SOL": 1.2211829317124965e-06
+    },
+    "2026-11-05": {
+      "AVAX": 1.6701741124492595e-05,
+      "BTC": 7.573808659666603e-07,
+      "ETH": 7.345483950033332e-06,
+      "SOL": 1.7077809438125087e-07
+    },
+    "2026-11-06": {
+      "AVAX": 4.312641377287222e-05,
+      "BTC": 1.086716838286667e-05,
+      "ETH": 1.6372154524308102e-05,
+      "SOL": 8.452731648997916e-06
+    },
+    "2026-11-07": {
+      "AVAX": 6.956757048097221e-06,
+      "BTC": 1.3112913900614591e-05,
+      "ETH": 9.326168340189585e-06,
+      "SOL": 7.67307221166041e-06
+    },
+    "2026-11-08": {
+      "AVAX": 4.133805154629375e-05,
+      "BTC": 1.553073247235625e-05,
+      "ETH": 1.3977989790625036e-06,
+      "SOL": 5.622073522722918e-06
+    },
+    "2026-11-09": {
+      "AVAX": 4.060822744190949e-05,
+      "BTC": 8.802991226391665e-06,
+      "ETH": 1.0127274030277084e-05,
+      "SOL": 2.4678890145554167e-05
+    },
+    "2026-11-10": {
+      "AVAX": 8.657857007458354e-07,
+      "BTC": 6.6065441401979175e-06,
+      "ETH": 6.679354180510415e-06,
+      "SOL": 7.118836823399998e-06
+    },
+    "2026-11-11": {
+      "AVAX": 2.9794353959924535e-05,
+      "BTC": 2.775628823181249e-06,
+      "ETH": 1.0749570546124998e-06,
+      "SOL": 2.2884154226227085e-05
+    },
+    "2026-11-12": {
+      "AVAX": 1.2220998622389586e-05,
+      "BTC": 1.3480774488104142e-06,
+      "ETH": 5.168447322233334e-06,
+      "SOL": 8.60860388446875e-06
+    },
+    "2026-11-13": {
+      "AVAX": 6.263673906985414e-06,
+      "BTC": 7.598223747277082e-06,
+      "ETH": 1.7606462615125e-05,
+      "SOL": 5.778540941087498e-06
+    },
+    "2026-11-14": {
+      "AVAX": 2.790528565548333e-05,
+      "BTC": 7.742982149945834e-06,
+      "ETH": 1.9379915174310417e-05,
+      "SOL": 5.340577619310416e-06
+    },
+    "2026-11-15": {
+      "AVAX": 5.332670912166801e-07,
+      "BTC": 4.992318107958326e-07,
+      "ETH": 1.7295212123325e-05,
+      "SOL": 6.258894651404168e-06
+    },
+    "2026-11-16": {
+      "AVAX": 3.8089666565712505e-05,
+      "BTC": 3.063376964943752e-06,
+      "ETH": 2.244429468916668e-06,
+      "SOL": 1.5055687950875e-05
+    },
+    "2026-11-17": {
+      "AVAX": 2.2365439161127087e-05,
+      "BTC": 5.2654481795125015e-06,
+      "ETH": 4.363086053089585e-06,
+      "SOL": 3.816628850470827e-06
+    },
+    "2026-11-18": {
+      "AVAX": 6.327831315760417e-06,
+      "BTC": 1.3060774842791678e-06,
+      "ETH": 1.795034240848125e-05,
+      "SOL": 2.2640727426266666e-05
+    },
+    "2026-11-19": {
+      "AVAX": 7.385027371710416e-06,
+      "BTC": 1.9043486308591663e-05,
+      "ETH": 2.4561544581058333e-05,
+      "SOL": 1.5650191989916665e-05
+    },
+    "2026-11-20": {
+      "AVAX": 2.609701713070511e-05,
+      "BTC": 1.0713227317552084e-05,
+      "ETH": 2.452547067499865e-08,
+      "SOL": 1.05177131134375e-05
+    },
+    "2026-11-21": {
+      "AVAX": 4.1444402881706246e-05,
+      "BTC": 2.771954683187499e-06,
+      "ETH": 3.2508645987916745e-07,
+      "SOL": 3.1965540368543324e-07
+    },
+    "2026-11-22": {
+      "AVAX": 5.414097083191664e-06,
+      "BTC": 6.765897474954166e-06,
+      "ETH": 3.0268713236312505e-06,
+      "SOL": 3.5685769380562506e-06
+    },
+    "2026-11-23": {
+      "AVAX": 2.6952885536891667e-05,
+      "BTC": 3.883387660343751e-06,
+      "ETH": 1.2426250722395833e-05,
+      "SOL": 5.292872054520833e-06
+    },
+    "2026-11-24": {
+      "AVAX": 1.6524242528202084e-05,
+      "BTC": 1.0342211755012498e-05,
+      "ETH": 3.2859633093624998e-06,
+      "SOL": 1.7000363373964585e-05
+    },
+    "2026-11-25": {
+      "AVAX": 2.4229748954360418e-05,
+      "BTC": 8.344402935345832e-06,
+      "ETH": 1.2714652517754167e-05,
+      "SOL": 3.846748791612504e-06
+    },
+    "2026-11-26": {
+      "AVAX": 9.03408129513125e-06,
+      "BTC": 1.8270680885333344e-06,
+      "ETH": 1.2101750947760414e-05,
+      "SOL": 1.263786323995417e-05
+    },
+    "2026-11-27": {
+      "AVAX": 2.6895864010135416e-05,
+      "BTC": 8.108435379358335e-06,
+      "ETH": 2.2503714454166684e-06,
+      "SOL": 1.327531205334375e-05
+    }
+  },
+  "data_gate_result": "PASS_ANCHOR_PREREQUISITES - coverage, threshold history and both-leg entry/exit prices are satisfied; the frozen anchor still requires a separate producer run and independent audit",
+  "experiment_id": "FVD-EXPLORATORY-006",
+  "fetch_end_utc": "2026-11-29T08:00:00Z",
+  "fetch_metadata": {
+    "AVAX": {
+      "gateio_candles": {
+        "pages": [
+          {
+            "from_utc": "2026-10-22T20:00:00Z",
+            "request_meta": {
+              "error": null,
+              "http_status": 200,
+              "latency_ms": 903.4,
+              "method": "GET",
+              "response_bytes_read": 84024,
+              "response_sha256": "55b72f0938aa8ed4958616175cf0b5d29d51e951975a36254875b96bc0e572ac",
+              "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=AVAX_USDT&interval=1h&from=1792699200&to=1795939200"
+            },
+            "rows": 901,
+            "to_utc": "2026-11-29T08:00:00Z"
+          },
+          {
+            "from_utc": "2026-09-15T07:00:00Z",
+            "request_meta": {
+              "error": null,
+              "http_status": 200,
+              "latency_ms": 924.6,
+              "method": "GET",
+              "response_bytes_read": 86820,
+              "response_sha256": "faef97dfdf03805c5aba1d7cf6c9994d33188093eb1c7eb20f4f5e5de496a301",
+              "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=AVAX_USDT&interval=1h&from=1789455600&to=1792695600"
+            },
+            "rows": 901,
+            "to_utc": "2026-10-22T19:00:00Z"
+          },
+          {
+            "from_utc": "2026-08-26T16:00:00Z",
+            "request_meta": {
+              "error": null,
+              "http_status": 200,
+              "latency_ms": 927.9,
+              "method": "GET",
+              "response_bytes_read": 43888,
+              "response_sha256": "21f5dac5fd817d62320938e3e598d0f351de23d9caaff287edfd795f8cb57f5e",
+              "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=AVAX_USDT&interval=1h&from=1787760000&to=1789452000"
+            },
+            "rows": 471,
+            "to_utc": "2026-09-15T06:00:00Z"
+          }
+        ],
+        "pages_received": 3,
+        "stop_reason": "window_covered"
+      },
+      "gateio_funding": {
+        "malformed_rows": 0,
+        "pages": [
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 604.9,
+            "method": "GET",
+            "response_bytes_read": 9010,
+            "response_sha256": "5b7c193c9cbd6acce3b8b070fa9b9ad5a081346d93707d08950c09ff44040716",
+            "url": "https://api.gateio.ws/api/v4/futures/usdt/funding_rate?contract=AVAX_USDT&from=1787760000&to=1795852801&limit=1000"
+          }
+        ],
+        "pages_received": 1,
+        "stop_reason": "single_page"
+      },
+      "okx_candles": {
+        "pages": [
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 184.0,
+            "method": "GET",
+            "page": 1,
+            "response_bytes_read": 26440,
+            "response_sha256": "bc2f2a1522de319a25b6861d08672e614e8065f33412b5473bb947eb1cdc236f",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=AVAX-USDT-SWAP&bar=1H&limit=300"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 182.9,
+            "method": "GET",
+            "page": 2,
+            "response_bytes_read": 26574,
+            "response_sha256": "3151bc0fe4ae87f580cbfd21328117386e17090f6daa2069dbe4cb13694f8f9a",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=AVAX-USDT-SWAP&bar=1H&limit=300&after=1794870000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 191.2,
+            "method": "GET",
+            "page": 3,
+            "response_bytes_read": 26382,
+            "response_sha256": "1ad1c1e3b42d90e86d0bf0be00a286419c0f174e70d5644b27cb6eaeb0b9e738",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=AVAX-USDT-SWAP&bar=1H&limit=300&after=1793790000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 182.5,
+            "method": "GET",
+            "page": 4,
+            "response_bytes_read": 27119,
+            "response_sha256": "799a91f7c78435006387ff24381fb6009b31014e3ffc09bec1da9cdb3c87c05c",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=AVAX-USDT-SWAP&bar=1H&limit=300&after=1792710000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 198.7,
+            "method": "GET",
+            "page": 5,
+            "response_bytes_read": 28019,
+            "response_sha256": "055504f8929d412ba4ea887bb7458418da3cae7122182430ad181f8d005914f5",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=AVAX-USDT-SWAP&bar=1H&limit=300&after=1791630000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 194.8,
+            "method": "GET",
+            "page": 6,
+            "response_bytes_read": 27586,
+            "response_sha256": "a32460b7c606cbd5fafb5fc5ffc4cf40c720e4d0d2d77adc51e4fb040b8da7aa",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=AVAX-USDT-SWAP&bar=1H&limit=300&after=1790550000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 227.3,
+            "method": "GET",
+            "page": 7,
+            "response_bytes_read": 26392,
+            "response_sha256": "04ed02f2611458d73cb8297bb3d3cd33da1270d638808796e48f105814a47c39",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=AVAX-USDT-SWAP&bar=1H&limit=300&after=1789470000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 201.5,
+            "method": "GET",
+            "page": 8,
+            "response_bytes_read": 26433,
+            "response_sha256": "cb002b44aff4db158c378c213f29cb9eb9b8cbefb71ecc541d106aa848e2b858",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=AVAX-USDT-SWAP&bar=1H&limit=300&after=1788390000000"
+          }
+        ],
+        "pages_received": 8,
+        "stop_reason": "window_start_reached"
+      },
+      "okx_funding": {
+        "pages": [
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 186.5,
+            "method": "GET",
+            "page": 1,
+            "response_bytes_read": 55042,
+            "response_sha256": "0ca64326cc5176273fa42cfc72e727d93b0877e368075df24007b0cd9e0a0f0d",
+            "url": "https://www.okx.com/api/v5/public/funding-rate-history?instId=AVAX-USDT-SWAP&limit=400"
+          }
+        ],
+        "pages_received": 1,
+        "stop_reason": "window_start_reached"
+      }
+    },
+    "BTC": {
+      "gateio_candles": {
+        "pages": [
+          {
+            "from_utc": "2026-10-22T20:00:00Z",
+            "request_meta": {
+              "error": null,
+              "http_status": 200,
+              "latency_ms": 911.5,
+              "method": "GET",
+              "response_bytes_read": 97048,
+              "response_sha256": "088610ce986b7f2c7acca28c961183c3632ffde54edfa5abc33bc8275c296518",
+              "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=BTC_USDT&interval=1h&from=1792699200&to=1795939200"
+            },
+            "rows": 901,
+            "to_utc": "2026-11-29T08:00:00Z"
+          },
+          {
+            "from_utc": "2026-09-15T07:00:00Z",
+            "request_meta": {
+              "error": null,
+              "http_status": 200,
+              "latency_ms": 948.9,
+              "method": "GET",
+              "response_bytes_read": 96904,
+              "response_sha256": "c3f3ad41e060a1d2e3df70ef24bdca20122bfdef0ff639bb47d644947d1edf82",
+              "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=BTC_USDT&interval=1h&from=1789455600&to=1792695600"
+            },
+            "rows": 901,
+            "to_utc": "2026-10-22T19:00:00Z"
+          },
+          {
+            "from_utc": "2026-08-26T16:00:00Z",
+            "request_meta": {
+              "error": null,
+              "http_status": 200,
+              "latency_ms": 905.9,
+              "method": "GET",
+              "response_bytes_read": 50628,
+              "response_sha256": "0bee187d27e29e54721c3d04d48ddf317344bd11209bdf3dbc608aefd64a9f32",
+              "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=BTC_USDT&interval=1h&from=1787760000&to=1789452000"
+            },
+            "rows": 471,
+            "to_utc": "2026-09-15T06:00:00Z"
+          }
+        ],
+        "pages_received": 3,
+        "stop_reason": "window_covered"
+      },
+      "gateio_funding": {
+        "malformed_rows": 0,
+        "pages": [
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 666.8,
+            "method": "GET",
+            "response_bytes_read": 9000,
+            "response_sha256": "cd7577b4f9435215205e9b2ddb9e45ba8edc0a6126f3f5bfe8aea6b06f140032",
+            "url": "https://api.gateio.ws/api/v4/futures/usdt/funding_rate?contract=BTC_USDT&from=1787760000&to=1795852801&limit=1000"
+          }
+        ],
+        "pages_received": 1,
+        "stop_reason": "single_page"
+      },
+      "okx_candles": {
+        "pages": [
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 213.9,
+            "method": "GET",
+            "page": 1,
+            "response_bytes_read": 30691,
+            "response_sha256": "5b8fff0e38dc25502bd24c8ae5d08dbca0379a8d25dcf132841f84daf1f4a42e",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&bar=1H&limit=300"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 175.2,
+            "method": "GET",
+            "page": 2,
+            "response_bytes_read": 30499,
+            "response_sha256": "59f9f0f17b4604547ae4e0500b2e268b0361ad0a04a435fbe691afb36ca8e022",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&bar=1H&limit=300&after=1794870000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 179.7,
+            "method": "GET",
+            "page": 3,
+            "response_bytes_read": 30403,
+            "response_sha256": "0d73ff6fbf9cd72e63d8436d7768eeb5ed7ae4ab02a270fa846536d3e09486a3",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&bar=1H&limit=300&after=1793790000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 181.4,
+            "method": "GET",
+            "page": 4,
+            "response_bytes_read": 30395,
+            "response_sha256": "c4625eb161615e61a21c77fc1aca2624ce9360551396413bf0a0e28b686a49f3",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&bar=1H&limit=300&after=1792710000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 184.7,
+            "method": "GET",
+            "page": 5,
+            "response_bytes_read": 30328,
+            "response_sha256": "ba2ec9079c430c71eb20aa4548b0ac63424f052c6d34b46db74b78e36caf5db2",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&bar=1H&limit=300&after=1791630000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 200.9,
+            "method": "GET",
+            "page": 6,
+            "response_bytes_read": 30478,
+            "response_sha256": "b3551e5181e47de923221bee3d4fa0a1a44c37dff443d0ee2f6a852dd49f425e",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&bar=1H&limit=300&after=1790550000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 205.1,
+            "method": "GET",
+            "page": 7,
+            "response_bytes_read": 30361,
+            "response_sha256": "df72a636ed7cfcc3057ad5ca92e51e3419a9cbc627702040c09f2a22a4948793",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&bar=1H&limit=300&after=1789470000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 200.0,
+            "method": "GET",
+            "page": 8,
+            "response_bytes_read": 30421,
+            "response_sha256": "b71e7c7ba2e3175d5aaca5eea726efca1c37bbb43a55037770b5b422b9bb2ae3",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&bar=1H&limit=300&after=1788390000000"
+          }
+        ],
+        "pages_received": 8,
+        "stop_reason": "window_start_reached"
+      },
+      "okx_funding": {
+        "pages": [
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 192.9,
+            "method": "GET",
+            "page": 1,
+            "response_bytes_read": 55209,
+            "response_sha256": "ef556f6df4496e27841f7fb5f205bfc862bc3033de3c6dc1136f314ac40393be",
+            "url": "https://www.okx.com/api/v5/public/funding-rate-history?instId=BTC-USDT-SWAP&limit=400"
+          }
+        ],
+        "pages_received": 1,
+        "stop_reason": "window_start_reached"
+      }
+    },
+    "ETH": {
+      "gateio_candles": {
+        "pages": [
+          {
+            "from_utc": "2026-10-22T20:00:00Z",
+            "request_meta": {
+              "error": null,
+              "http_status": 200,
+              "latency_ms": 889.2,
+              "method": "GET",
+              "response_bytes_read": 97112,
+              "response_sha256": "d11fb60f0c246f54a207f6d737e6ae660f91e17a065a629001f6fdbf3b1f0838",
+              "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=ETH_USDT&interval=1h&from=1792699200&to=1795939200"
+            },
+            "rows": 901,
+            "to_utc": "2026-11-29T08:00:00Z"
+          },
+          {
+            "from_utc": "2026-09-15T07:00:00Z",
+            "request_meta": {
+              "error": null,
+              "http_status": 200,
+              "latency_ms": 891.7,
+              "method": "GET",
+              "response_bytes_read": 97103,
+              "response_sha256": "45d4e3370cd36a654269a894474249c3666801ec2608445faddbda9fc3120032",
+              "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=ETH_USDT&interval=1h&from=1789455600&to=1792695600"
+            },
+            "rows": 901,
+            "to_utc": "2026-10-22T19:00:00Z"
+          },
+          {
+            "from_utc": "2026-08-26T16:00:00Z",
+            "request_meta": {
+              "error": null,
+              "http_status": 200,
+              "latency_ms": 866.2,
+              "method": "GET",
+              "response_bytes_read": 50719,
+              "response_sha256": "c325e6d24246f1f703f64172abb9355b548e53afeb2ee72799df070d2141038f",
+              "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=ETH_USDT&interval=1h&from=1787760000&to=1789452000"
+            },
+            "rows": 471,
+            "to_utc": "2026-09-15T06:00:00Z"
+          }
+        ],
+        "pages_received": 3,
+        "stop_reason": "window_covered"
+      },
+      "gateio_funding": {
+        "malformed_rows": 0,
+        "pages": [
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 597.8,
+            "method": "GET",
+            "response_bytes_read": 9036,
+            "response_sha256": "5671ff02628258d8728633789a7b1b622e20a06ceb13e4afd2c8cb01ef294195",
+            "url": "https://api.gateio.ws/api/v4/futures/usdt/funding_rate?contract=ETH_USDT&from=1787760000&to=1795852801&limit=1000"
+          }
+        ],
+        "pages_received": 1,
+        "stop_reason": "single_page"
+      },
+      "okx_candles": {
+        "pages": [
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 185.7,
+            "method": "GET",
+            "page": 1,
+            "response_bytes_read": 31094,
+            "response_sha256": "e5d67fa158a11d39cfb50d15c05c450af66fc5d27252fee94c33eac745d7def3",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=ETH-USDT-SWAP&bar=1H&limit=300"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 186.9,
+            "method": "GET",
+            "page": 2,
+            "response_bytes_read": 30936,
+            "response_sha256": "7f84d4fe52faac389dc96d115a946478e381d30f18892deeb93e491308e04d86",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=ETH-USDT-SWAP&bar=1H&limit=300&after=1794870000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 192.8,
+            "method": "GET",
+            "page": 3,
+            "response_bytes_read": 30930,
+            "response_sha256": "cdff90c2c51b523b05ad27631aed8945d733f0244570df580d096f068b5420d2",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=ETH-USDT-SWAP&bar=1H&limit=300&after=1793790000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 202.5,
+            "method": "GET",
+            "page": 4,
+            "response_bytes_read": 30900,
+            "response_sha256": "9b19c1348a0d0c1e5188299bb2706c7e156013bfccc23200cc12f15260aae86d",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=ETH-USDT-SWAP&bar=1H&limit=300&after=1792710000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 187.2,
+            "method": "GET",
+            "page": 5,
+            "response_bytes_read": 30794,
+            "response_sha256": "aec87a81f7e3f72a92e2ab3ada9ecd0a34bb13e2d4e64a045c1c85d76cd9874b",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=ETH-USDT-SWAP&bar=1H&limit=300&after=1791630000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 201.5,
+            "method": "GET",
+            "page": 6,
+            "response_bytes_read": 30958,
+            "response_sha256": "414f935442f0bb4397621d225245c536f2c725d157bf090b4cb2bf09e96d5bc4",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=ETH-USDT-SWAP&bar=1H&limit=300&after=1790550000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 190.7,
+            "method": "GET",
+            "page": 7,
+            "response_bytes_read": 30876,
+            "response_sha256": "15a57bf28a9e72d9fd3c630092ec31d5c49ed9684aa5bc8a419ff229bc22c434",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=ETH-USDT-SWAP&bar=1H&limit=300&after=1789470000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 196.5,
+            "method": "GET",
+            "page": 8,
+            "response_bytes_read": 30953,
+            "response_sha256": "16301824c8953f8f4168ac2b079c0e395754a944d027c7b12b1987528962ed18",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=ETH-USDT-SWAP&bar=1H&limit=300&after=1788390000000"
+          }
+        ],
+        "pages_received": 8,
+        "stop_reason": "window_start_reached"
+      },
+      "okx_funding": {
+        "pages": [
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 170.7,
+            "method": "GET",
+            "page": 1,
+            "response_bytes_read": 55817,
+            "response_sha256": "5eb66de8a10a8b6464844bb71b437449f566967b10f63772370d29399ce5d778",
+            "url": "https://www.okx.com/api/v5/public/funding-rate-history?instId=ETH-USDT-SWAP&limit=400"
+          }
+        ],
+        "pages_received": 1,
+        "stop_reason": "window_start_reached"
+      }
+    },
+    "SOL": {
+      "gateio_candles": {
+        "pages": [
+          {
+            "from_utc": "2026-10-22T20:00:00Z",
+            "request_meta": {
+              "error": null,
+              "http_status": 200,
+              "latency_ms": 871.8,
+              "method": "GET",
+              "response_bytes_read": 86728,
+              "response_sha256": "adbf3959e502b9bc55708f99245bb9e86dd00a82bce4b8714fcd698594aee17a",
+              "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=SOL_USDT&interval=1h&from=1792699200&to=1795939200"
+            },
+            "rows": 901,
+            "to_utc": "2026-11-29T08:00:00Z"
+          },
+          {
+            "from_utc": "2026-09-15T07:00:00Z",
+            "request_meta": {
+              "error": null,
+              "http_status": 200,
+              "latency_ms": 913.7,
+              "method": "GET",
+              "response_bytes_read": 89993,
+              "response_sha256": "b6af68e81bee29a596d6c49e1f074909d3a8846a61d521027e2c11c087aaf3db",
+              "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=SOL_USDT&interval=1h&from=1789455600&to=1792695600"
+            },
+            "rows": 901,
+            "to_utc": "2026-10-22T19:00:00Z"
+          },
+          {
+            "from_utc": "2026-08-26T16:00:00Z",
+            "request_meta": {
+              "error": null,
+              "http_status": 200,
+              "latency_ms": 900.2,
+              "method": "GET",
+              "response_bytes_read": 46854,
+              "response_sha256": "d9e03aaafe349ecd790e9319400681e72dd754c2e90675a3f08a6d99aaa62fea",
+              "url": "https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=SOL_USDT&interval=1h&from=1787760000&to=1789452000"
+            },
+            "rows": 471,
+            "to_utc": "2026-09-15T06:00:00Z"
+          }
+        ],
+        "pages_received": 3,
+        "stop_reason": "window_covered"
+      },
+      "gateio_funding": {
+        "malformed_rows": 0,
+        "pages": [
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 590.2,
+            "method": "GET",
+            "response_bytes_read": 9060,
+            "response_sha256": "c2fb3edab6e8be921cc89b4510d68795d791c102c48941e3a27c5f4362d8d3da",
+            "url": "https://api.gateio.ws/api/v4/futures/usdt/funding_rate?contract=SOL_USDT&from=1787760000&to=1795852801&limit=1000"
+          }
+        ],
+        "pages_received": 1,
+        "stop_reason": "single_page"
+      },
+      "okx_candles": {
+        "pages": [
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 180.4,
+            "method": "GET",
+            "page": 1,
+            "response_bytes_read": 27995,
+            "response_sha256": "1e6f5c12382ceb89dc43df8af726af7feca4cae87e55ed028b70b6a4e05f5a5c",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=SOL-USDT-SWAP&bar=1H&limit=300"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 178.7,
+            "method": "GET",
+            "page": 2,
+            "response_bytes_read": 27940,
+            "response_sha256": "b352283f638a6851f3624b7a683cd4c6f3bb91e44f2eea8730ec624a71576b17",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=SOL-USDT-SWAP&bar=1H&limit=300&after=1794870000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 184.0,
+            "method": "GET",
+            "page": 3,
+            "response_bytes_read": 28575,
+            "response_sha256": "030d4643f174890357bc7e345372344eb89318c1ddd50276c38b56bca914f9bc",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=SOL-USDT-SWAP&bar=1H&limit=300&after=1793790000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 190.8,
+            "method": "GET",
+            "page": 4,
+            "response_bytes_read": 29113,
+            "response_sha256": "eb890cc8bb58e47e6c30f25244dfd03e8eddceb6f78658b60f43010d99afa877",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=SOL-USDT-SWAP&bar=1H&limit=300&after=1792710000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 197.5,
+            "method": "GET",
+            "page": 5,
+            "response_bytes_read": 29182,
+            "response_sha256": "64fefeaa61f514a6a66f45bf3b4b9f8233ccfef24896a49b36cae232a32b32ac",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=SOL-USDT-SWAP&bar=1H&limit=300&after=1791630000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 219.5,
+            "method": "GET",
+            "page": 6,
+            "response_bytes_read": 29067,
+            "response_sha256": "2046dc9d7df9bbf3d464245f6e4f1a434d33133a497983eef5193bd37c888193",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=SOL-USDT-SWAP&bar=1H&limit=300&after=1790550000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 194.6,
+            "method": "GET",
+            "page": 7,
+            "response_bytes_read": 29044,
+            "response_sha256": "a264a53d15be18f4bdb2fe51eb8363af25fba7b8730cdd1f9289b5fc7529a54d",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=SOL-USDT-SWAP&bar=1H&limit=300&after=1789470000000"
+          },
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 192.0,
+            "method": "GET",
+            "page": 8,
+            "response_bytes_read": 28646,
+            "response_sha256": "74efae8dd02c4eaf5eda79c9dc60d3772360e739a4df300be93394bc72053284",
+            "url": "https://www.okx.com/api/v5/market/history-candles?instId=SOL-USDT-SWAP&bar=1H&limit=300&after=1788390000000"
+          }
+        ],
+        "pages_received": 8,
+        "stop_reason": "window_start_reached"
+      },
+      "okx_funding": {
+        "pages": [
+          {
+            "error": null,
+            "http_status": 200,
+            "latency_ms": 183.3,
+            "method": "GET",
+            "page": 1,
+            "response_bytes_read": 55213,
+            "response_sha256": "c18f76dc8412c7bebfa1add6fca8be69af832f4c31f44b5577b4a677348dd886",
+            "url": "https://www.okx.com/api/v5/public/funding-rate-history?instId=SOL-USDT-SWAP&limit=400"
+          }
+        ],
+        "pages_received": 1,
+        "stop_reason": "window_start_reached"
+      }
+    }
+  },
+  "funding_coverage": {
+    "AVAX": {
+      "Gate.io": {
+        "duplicate_rows_for_slot": 0,
+        "expected_settlements": 282,
+        "first_observed_utc": "2026-08-26T16:00:04Z",
+        "interval_hours": 8.0,
+        "jitter_tolerance_seconds": 90,
+        "last_observed_utc": "2026-11-28T08:00:00Z",
+        "missing_settlement_count": 0,
+        "missing_settlements_truncated": false,
+        "missing_settlements_utc": [],
+        "observed_settlements": 282,
+        "row_count": 282,
+        "rows_outside_tolerance": 0,
+        "window_end_utc": "2026-11-28T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      },
+      "OKX": {
+        "duplicate_rows_for_slot": 0,
+        "expected_settlements": 282,
+        "first_observed_utc": "2026-08-26T16:00:00Z",
+        "interval_hours": 8.0,
+        "jitter_tolerance_seconds": 90,
+        "last_observed_utc": "2026-11-28T08:00:00Z",
+        "missing_settlement_count": 0,
+        "missing_settlements_truncated": false,
+        "missing_settlements_utc": [],
+        "observed_settlements": 282,
+        "row_count": 282,
+        "rows_outside_tolerance": 0,
+        "window_end_utc": "2026-11-28T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      }
+    },
+    "BTC": {
+      "Gate.io": {
+        "duplicate_rows_for_slot": 0,
+        "expected_settlements": 282,
+        "first_observed_utc": "2026-08-26T16:00:01Z",
+        "interval_hours": 8.0,
+        "jitter_tolerance_seconds": 90,
+        "last_observed_utc": "2026-11-28T08:00:00Z",
+        "missing_settlement_count": 0,
+        "missing_settlements_truncated": false,
+        "missing_settlements_utc": [],
+        "observed_settlements": 282,
+        "row_count": 282,
+        "rows_outside_tolerance": 0,
+        "window_end_utc": "2026-11-28T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      },
+      "OKX": {
+        "duplicate_rows_for_slot": 0,
+        "expected_settlements": 282,
+        "first_observed_utc": "2026-08-26T16:00:00Z",
+        "interval_hours": 8.0,
+        "jitter_tolerance_seconds": 90,
+        "last_observed_utc": "2026-11-28T08:00:00Z",
+        "missing_settlement_count": 0,
+        "missing_settlements_truncated": false,
+        "missing_settlements_utc": [],
+        "observed_settlements": 282,
+        "row_count": 282,
+        "rows_outside_tolerance": 0,
+        "window_end_utc": "2026-11-28T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      }
+    },
+    "ETH": {
+      "Gate.io": {
+        "duplicate_rows_for_slot": 0,
+        "expected_settlements": 282,
+        "first_observed_utc": "2026-08-26T16:00:03Z",
+        "interval_hours": 8.0,
+        "jitter_tolerance_seconds": 90,
+        "last_observed_utc": "2026-11-28T08:00:00Z",
+        "missing_settlement_count": 0,
+        "missing_settlements_truncated": false,
+        "missing_settlements_utc": [],
+        "observed_settlements": 282,
+        "row_count": 282,
+        "rows_outside_tolerance": 0,
+        "window_end_utc": "2026-11-28T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      },
+      "OKX": {
+        "duplicate_rows_for_slot": 0,
+        "expected_settlements": 282,
+        "first_observed_utc": "2026-08-26T16:00:00Z",
+        "interval_hours": 8.0,
+        "jitter_tolerance_seconds": 90,
+        "last_observed_utc": "2026-11-28T08:00:00Z",
+        "missing_settlement_count": 0,
+        "missing_settlements_truncated": false,
+        "missing_settlements_utc": [],
+        "observed_settlements": 282,
+        "row_count": 282,
+        "rows_outside_tolerance": 0,
+        "window_end_utc": "2026-11-28T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      }
+    },
+    "SOL": {
+      "Gate.io": {
+        "duplicate_rows_for_slot": 0,
+        "expected_settlements": 282,
+        "first_observed_utc": "2026-08-26T16:00:03Z",
+        "interval_hours": 8.0,
+        "jitter_tolerance_seconds": 90,
+        "last_observed_utc": "2026-11-28T08:00:00Z",
+        "missing_settlement_count": 0,
+        "missing_settlements_truncated": false,
+        "missing_settlements_utc": [],
+        "observed_settlements": 282,
+        "row_count": 282,
+        "rows_outside_tolerance": 0,
+        "window_end_utc": "2026-11-28T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      },
+      "OKX": {
+        "duplicate_rows_for_slot": 0,
+        "expected_settlements": 282,
+        "first_observed_utc": "2026-08-26T16:00:00Z",
+        "interval_hours": 8.0,
+        "jitter_tolerance_seconds": 90,
+        "last_observed_utc": "2026-11-28T08:00:00Z",
+        "missing_settlement_count": 0,
+        "missing_settlements_truncated": false,
+        "missing_settlements_utc": [],
+        "observed_settlements": 282,
+        "row_count": 282,
+        "rows_outside_tolerance": 0,
+        "window_end_utc": "2026-11-28T08:00:00Z",
+        "window_start_utc": "2026-08-26T16:00:00Z"
+      }
+    }
+  },
+  "funding_interval_hours": 8.0,
+  "gate_results": {
+    "candle_completeness_gate": "PASS",
+    "contract_identity_gate": "CANDIDATE_NOT_VERIFIED",
+    "executable_price_gate": "PASS",
+    "funding_completeness_gate": "PASS",
+    "threshold_history_gate": "PASS"
+  },
+  "historical_point_in_time_market_cap_gate": "BLOCKED",
+  "observed_at_utc": "2026-11-29T10:29:23.002108Z",
+  "performance_metrics_computed": false,
+  "run_type": "fvd_exploratory_006_coverage_gate",
+  "schema_version": "okx-gateio-overlap-gate-v1",
+  "signal_computed": false,
+  "status": "EXPLORATORY_ONLY",
+  "underlyings": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "AVAX"
+  ],
+  "venues": [
+    "OKX",
+    "Gate.io"
+  ],
+  "window_end_utc": "2026-11-28T08:00:00Z",
+  "window_start_utc": "2026-08-26T16:00:00Z"
+}

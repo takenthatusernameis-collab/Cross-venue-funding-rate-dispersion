@@ -10,7 +10,7 @@
   "date_utc": "2026-10-27",
   "started_at_utc": "2026-10-27T02:19:25Z",
   "completed_at_utc": "2026-10-27T02:22:00Z",
-  "last_updated_utc": "2026-11-29T02:16:31.350338Z",
+  "last_updated_utc": "2026-11-29T10:26:41.669209Z",
   "purpose": "Exploratory registration of a distinct OKX+Binance (USDT) funding-dispersion estimand over the verified historical funding intersection of Binance USD-M futures and OKX USDT-swap perpetuals. This estimand is separately versioned from FVD-DISPERSION-V1, FVD-EXPLORATORY-001, and FVD-EXPLORATORY-002 (Hyperliquid+OKX). It does not modify the frozen grid, FVD001-FVD108, FVD053, or the original run_manifest.json.",
   "estimand": {
     "description": "Cross-venue funding-dispersion carry hypothesis restricted to the OKX|Binance USD-M pair, both of which settle funding in USDT. Distinct from the original FVD-DISPERSION-V1 estimand (market-cap-weighted universe) and from FVD-EXPLORATORY-002 (Hyperliquid+OKX, settlement unprovable).",
@@ -74,7 +74,7 @@
     "common_funding_start_utc": "2026-08-26T16:00:00Z",
     "contract_identity_evidence_level": "candidate",
     "contract_identity_verified": false,
-    "okx_funding_settlements": 284,
+    "okx_funding_settlements": 285,
     "okx_funding_retained_days": 94,
     "binance_funding_settlements": "2026-08/09/10 overlap months checksum-verified and parsed: 12 funding objects, 1104 funding settlements (276 per symbol, 8h interval) spanning 2026-08-01T00:00:00.001Z to 2026-10-31T16:00:00Z with 0 continuity gaps across month seams; 2026-10 alone was 372 settlements (93 per symbol). Archive depth 2020-01..2026-10 available; 2026-07/earlier months assessed only at CHECKSUM-object availability, not row content.",
     "binance_archive_start_utc": "2020-01-01T00:00:00Z",
@@ -93,10 +93,10 @@
     "binance_content_funding_last_utc": "2026-10-31T16:00:00Z",
     "binance_content_klines_last_utc": "2026-10-31T23:00:00Z",
     "okx_funding_settlements_by_symbol": {
-      "BTC": 284,
-      "ETH": 284,
-      "SOL": 284,
-      "AVAX": 284
+      "BTC": 285,
+      "ETH": 285,
+      "SOL": 285,
+      "AVAX": 285
     },
     "binance_overlap_content_proven": true,
     "binance_overlap_content_artifact": "research_state/binance_overlap_content_2026-08_to_2026-10_2026-11-17.json",
@@ -138,9 +138,9 @@
   ],
   "implementation_gate_result": "Source-independent primitives covered by known-answer/adversarial tests and conformance validators; no real-data anchor run (data gate fails before anchor per exploratory protocol section 6 stop rule)",
   "conclusion": "EXPLORATORY_ONLY / INCONCLUSIVE for inference. The OKX+Binance (USDT) estimand registers a distinct exploratory estimand where the settlement-currency sub-component of contract identity IS provable (both venues settle in USDT). However, instrument/contract identity is NOT provable (symbol-mapped only, candidate-level) and the OKX+Binance funding intersection is 66.0 days (2026-08-26T16:00Z to 2026-10-31T16:00Z; probe 46023696134 held the same OKX start bound while the Binance 2026-10 monthly archive remains the latest verified bound), below the 90-day prior-observation threshold for the FVD053 anchor. Because OKX retains only ~3 months of funding while Binance monthly archives publish with a lag, the maximum achievable overlap stays structurally under 90 days and is shrinking as OKX's retention window advances. No anchor run, backtest, performance metric or gate clearance is claimed; no gate was relaxed.",
-  "next_step": "The registered OKX|Gate.io next step is now executed as a preregistration: research_state/exploratory_run_manifest_2026-11-29.json (FVD-EXPLORATORY-006) freezes the estimand, frozen FVD053 anchor values, the unchanged 90-date lookback with 30-observation minimum and no fallback, costs, exclusions and observed source coverage before any outcome. It records anchor_exercised=false, backtest_completed=false and no performance metric. Producer phase: verify OKX 1h candles over the full 2026-08-26T16:00Z..2026-11-28T08:00Z intersection, evaluate executable-price and 30-prior-observation eligibility, then run only the frozen anchor with independent audit. Do not modify FVD-EXPLORATORY-003/005 or the confirmatory BLOCKED_DATA_GATE artifacts.",
-  "reference_probe": "research_state/historical_overlap_probe_46214988871_attempt_1.json",
-  "reference_probe_sha256": "a72f037faa7e9d062f427681f2cacd31de51fcc46cc0cf8a163ff2423ae7e02c",
+  "next_step": "FVD-EXPLORATORY-006 preregistration is frozen and its producer prerequisite coverage evaluation has now been executed live: research_state/fvd_exploratory_006_coverage_gate_2026-11-29.json records funding_completeness_gate=PASS, candle_completeness_gate=PASS, threshold_history_gate=PASS, executable_price_gate=PASS, contract_identity_gate=CANDIDATE_NOT_VERIFIED with 63 threshold-eligible dates that all have both-leg entry/exit 1h prices. Next: run the frozen FVD053 anchor for the OKX|Gate.io pair as a descriptive exploratory ledger with an independent audit. The existing scripts/run_fvd053_anchor.py is hardwired to Hyperliquid|OKX, so the producer must add a venue-pair-parameterised runner (or a new bounded OKX|Gate.io producer) without altering FVD053, the 90-date lookback, the 30-observation minimum, the no-fallback rule or any frozen confirmatory artifact.",
+  "reference_probe": "research_state/historical_overlap_probe_46252298676_attempt_1.json",
+  "reference_probe_sha256": "1310cc8b60291dbe3f7d23dd021782e67f35d5692940af6cd47d5fe3b79d0e34",
   "parent_exploratory_manifest": "research_state/exploratory_run_manifest_2026-10-25.json",
   "parent_exploratory_manifest_sha256": "08bbecf10f80f46b3d56e62e5c82ce44915840b25612307c0d7026f7a9905f1f",
   "source_code_hashes": {
@@ -362,6 +362,10 @@
     {
       "path": "research_state/historical_overlap_probe_46214988871_attempt_1.json",
       "sha256": "a72f037faa7e9d062f427681f2cacd31de51fcc46cc0cf8a163ff2423ae7e02c"
+    },
+    {
+      "path": "research_state/historical_overlap_probe_46252298676_attempt_1.json",
+      "sha256": "1310cc8b60291dbe3f7d23dd021782e67f35d5692940af6cd47d5fe3b79d0e34"
     }
   ],
   "caveats": [
@@ -409,6 +413,7 @@
     "Probe 46023696134 (observed_at_utc 2026-11-27T15:18:48.583154Z, sha256 8bf073f5cede04b56e08c31ee156989b56a0a6bf785b31486ae38564cdad2a27) linked as reference_probe: 8/8 source responses HTTP 200, historical_coverage_gate=NOT_PASSED_BY_COVERAGE_PROBE, original_confirmatory_gate=BLOCKED_DATA_GATE. OKX funding-rate-history returned 279 rows for all four symbols (BTC/ETH/SOL/AVAX), earliest 2026-08-26T16:00Z and latest 2026-11-27T08:00Z, stop_reason=page_not_full, 0 duplicate timestamps; retained duration recomputed 92.67 days (manifest floor 92). The start bound did NOT advance, so the OKX+Binance funding intersection stays exactly 66.0 days (2026-08-26T16:00Z to 2026-10-31T16:00Z), still <90. contract_identity evidence_level=candidate for all four (hl_settle_known=false, settlement_match=false). No anchor, backtest or performance metric.",
     "Probe 46082805136 (observed_at_utc 2026-11-27T23:30:21.319260Z, sha256 0a28ed1afce549de31031ff7d5e345aa31bf2a85794c2b1544f7c2e68ba6aabf) linked as reference_probe: 8/8 source responses HTTP 200, historical_coverage_gate=NOT_PASSED_BY_COVERAGE_PROBE, original_confirmatory_gate=BLOCKED_DATA_GATE. OKX funding-rate-history returned 280 rows for all four symbols (BTC/ETH/SOL/AVAX), earliest 2026-08-26T16:00Z and latest 2026-11-27T16:00Z, stop_reason=page_not_full, 0 duplicate timestamps; retained duration recomputed 93.0 days (manifest floor 93). The start bound did NOT advance for a third consecutive probe, so the OKX+Binance funding intersection stays exactly 66.0 days (2026-08-26T16:00Z to 2026-10-31T16:00Z), still <90. HL candles 2026-07-30T22:00Z to 2026-11-27T22:00Z (2881 rows/symbol, 0 gaps), HL funding 2880 rows/symbol hourly (0 gaps), OKX candles 2880 rows/symbol (0 gaps). contract_identity evidence_level=candidate for all four (hl_settle_known=false, settlement_match=false). No anchor, backtest or performance metric.",
     "Probe 46167430536 (observed_at_utc 2026-11-28T16:52:37.537825Z, sha256 7155d116cda2fb546886a7b0fd59cf58e899f74601c2275f25de80c9a517b18e) linked as reference_probe: historical_coverage_gate=NOT_PASSED_BY_COVERAGE_PROBE, original_confirmatory_gate=BLOCKED_DATA_GATE. OKX funding-rate-history is 282 rows for all four symbols (BTC/ETH/SOL/AVAX), earliest 2026-08-26T16:00Z, latest 2026-11-28T08:00Z, stop_reason=page_not_full, 0 duplicate timestamps; retained duration 93.7 days (manifest floor 93). The previous reference probe 46082805136 (sha256 0a28ed1afce549de31031ff7d5e345aa31bf2a85794c2b1544f7c2e68ba6aabf) recorded 280 rows/symbol; the intermediate probe 46122533392 recorded 281 rows/symbol at 2026-11-28T07:44Z. Start bound unchanged, so the OKX+Binance funding intersection remains 66.0 days (<90). Contract identity remains candidate-level (hl_settle_known=false, settlement_match=false) for all four. No anchor, no backtest, no performance metric; BLOCKED_DATA_GATE and FVD001-FVD108 preserved.",
-    "Gate.io was probed as a distinct free venue family (16/16 requests HTTP 200) in research_state/gateio_funding_depth_probe_2026-11-28.json (sha256 1dcc53789f933247bd504897a3dfde3e562fddbb62db98b4288d6dea6a4a79f9). For BTC/ETH/SOL/AVAX the /futures/usdt funding history returned 537 settlements per symbol over ~178.7 days (earliest 2026-06-03, latest 2026-11-28T16:00Z), 0 duplicates, 0 missing 8h settlements, 0 malformed rows, and the contract metadata reports funding_interval=28800s, type=direct, in_delisting=false, with USDT settlement implied by the /futures/usdt namespace and no quanto settle field. Paginated 1h candles cover 2257 hours over the intersection window with 0 missing hours. The OKX|Gate.io funding intersection is 93.6667 days (2026-08-26T16:00:00Z to 2026-11-28T08:00:00Z), which meets the 90-day exploratory observation floor that OKX|Binance could not. Only ~4 signal dates would have 90 completed prior daily observations, so a new exploratory version must disclose that tiny post-warm-up sample. This probe does not alter FVD-EXPLORATORY-003 eligibility, does not exercise the anchor, and computes no performance metric."
+    "Gate.io was probed as a distinct free venue family (16/16 requests HTTP 200) in research_state/gateio_funding_depth_probe_2026-11-28.json (sha256 1dcc53789f933247bd504897a3dfde3e562fddbb62db98b4288d6dea6a4a79f9). For BTC/ETH/SOL/AVAX the /futures/usdt funding history returned 537 settlements per symbol over ~178.7 days (earliest 2026-06-03, latest 2026-11-28T16:00Z), 0 duplicates, 0 missing 8h settlements, 0 malformed rows, and the contract metadata reports funding_interval=28800s, type=direct, in_delisting=false, with USDT settlement implied by the /futures/usdt namespace and no quanto settle field. Paginated 1h candles cover 2257 hours over the intersection window with 0 missing hours. The OKX|Gate.io funding intersection is 93.6667 days (2026-08-26T16:00:00Z to 2026-11-28T08:00:00Z), which meets the 90-day exploratory observation floor that OKX|Binance could not. Only ~4 signal dates would have 90 completed prior daily observations, so a new exploratory version must disclose that tiny post-warm-up sample. This probe does not alter FVD-EXPLORATORY-003 eligibility, does not exercise the anchor, and computes no performance metric.",
+    "Probe 46252298676 (observed_at_utc 2026-11-29T10:26:41.669209Z, sha256 1310cc8b60291dbe3f7d23dd021782e67f35d5692940af6cd47d5fe3b79d0e34) linked as reference_probe: historical_coverage_gate=NOT_PASSED_BY_COVERAGE_PROBE, original_confirmatory_gate=BLOCKED_DATA_GATE. OKX funding-rate-history returned 285 rows for all four symbols (BTC/ETH/SOL/AVAX), earliest 2026-08-26T16:00Z, latest 2026-11-29T08:00Z, stop_reason=page_not_full, 0 duplicate timestamps; retained duration recomputed 94.67 days (manifest floor 94). The start bound did NOT advance, so the OKX+Binance funding intersection stays exactly 66.0 days (2026-08-26T16:00Z to 2026-10-31T16:00Z), still <90. HL candles 2881 rows/symbol over 120 days (0 gaps), HL funding 2880 rows/symbol hourly (0 gaps), OKX candles 2880 rows/symbol (0 gaps). contract_identity evidence_level=candidate for all four (hl_settle_known=false, settlement_match=false). No anchor, backtest or performance metric."
   ]
 }
