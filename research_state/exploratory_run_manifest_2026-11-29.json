@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "FVD-EXPLORATORY-006",
+  "run_id": "FVD-EXPLORATORY-006-run-2026-11-29",
+  "status": "EXPLORATORY_ONLY",
+  "confirmatory_status_preserved": "BLOCKED_DATA_GATE",
+  "historical_point_in_time_market_cap_gate": "BLOCKED",
+  "backtest_completed": false,
+  "performance_metrics_computed": false,
+  "date_utc": "2026-11-29",
+  "started_at_utc": "2026-11-29T02:35:00Z",
+  "completed_at_utc": "2026-11-29T02:35:00Z",
+  "last_updated_utc": "2026-11-29T02:35:00Z",
+  "grid_config_sha256": "6be218bc84bf118cf67c238ad1c13ef1e445658db3b1346cd64ccaccc7aa5f07",
+  "purpose": "Preregistration only: freeze a separately versioned OKX|Gate.io USDT-perpetual cross-venue funding-dispersion estimand before any signal, ledger or outcome is computed. It is registered because the verified OKX|Gate.io settled-funding intersection (93.6667 days) clears the 90-day exploratory observation floor that OKX|Binance structurally cannot. It changes no frozen confirmatory rule and computes no result.",
+  "preregistration": {
+    "registered_at_utc": "2026-11-29T02:35:00Z",
+    "registered_before_outcome_calculation": true,
+    "expected_future_artifacts": [
+      "research_state/fvd053_anchor_run_<date>.json (producer run, not created by this registration)",
+      "research_state/fvd053_anchor_audit_<date>.json (independent audit, not created by this registration)"
+    ],
+    "lineage_note": "Derived from the registered next_step of FVD-EXPLORATORY-003 (research_state/exploratory_run_manifest_2026-10-27.json) after the Gate.io free-venue source probe. The frozen FVD053 anchor parameters are reused only as an exploratory candidate, never as a confirmatory result."
+  },
+  "estimand": {
+    "description": "Cross-venue funding-dispersion carry hypothesis restricted to the OKX|Gate.io USDT-margined perpetual pair over their verified historical settled-funding intersection. Signal uses completed UTC-hour dispersion of 8h-normalized settled funding across the eligible venues, frozen FVD053 anchor values (24h lookback, prior-90-completed-date 80th-percentile threshold with the unchanged 30-observation minimum, 24h hold, top-10% cross-sectional tail, >=2 eligible venues), equal notional per leg.",
+    "distinct_from_confirmatory": "FVD-DISPERSION-V1, FVD001-FVD108, FVD053 and FVD-EXPLORATORY-001..005 remain frozen. This is a separately versioned availability-selected exploratory estimand, not a new confirmatory hypothesis and not market-cap representative.",
+    "exploratory_only_reason": "Contract identity remains metadata-corroborated candidate level (symbol-mapped only, lifecycle equivalence unproven), the verified window is ~93.7 days versus the >=3-year confirmatory requirement, only about four signal dates can have a full 90 completed prior daily observations, and no sealed holdout exists."
+  },
+  "data_cutoff_utc": "2026-11-28T16:00:00Z",
+  "instrument_list": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "AVAX"
+  ],
+  "venue_set": [
+    "OKX",
+    "Gate.io"
+  ],
+  "contract_mapping": {
+    "OKX": "BTC-USDT-SWAP, ETH-USDT-SWAP, SOL-USDT-SWAP, AVAX-USDT-SWAP",
+    "Gate.io": "BTC_USDT, ETH_USDT, SOL_USDT, AVAX_USDT"
+  },
+  "contract_mapping_basis": "underlying symbol match confirmed against each venue's current instrument metadata; not an independently verified historical contract-lifecycle equivalence",
+  "contract_identity_verified": false,
+  "contract_identity_evidence_level": "metadata_corroborated_candidate",
+  "contract_identity_evidence": "OKX metadata settles in USDT (settleCcy=USDT via /public/instruments HTTP 200) as a linear USDT swap. Gate.io metadata exposes funding_interval=28800, type=direct, in_delisting=false and a /futures/usdt namespace implying USDT margin/settlement (no explicit settle field). Both venues show an 8h funding interval. No common cross-venue contract identifier, listing/delisting timeline, multiplier equivalence or ticker-reuse history has been compared.",
+  "binding_constraint": "contract_identity not verified beyond metadata-corroborated candidate level; ~93.7-day availability-selected window; no sealed holdout",
+  "anchor": "FVD053",
+  "anchor_params": {
+    "dispersion_lookback_hours": 24,
+    "entry_percentile": 80,
+    "holding_hours": 24,
+    "minimum_eligible_venues": 2,
+    "portfolio_tail_fraction": 0.1
+  },
+  "anchor_exercised": false,
+  "anchor_result": "NOT EXERCISED - preregistration only. No signal, selection, ledger, funding cash flow, backtest or performance metric is computed in this registration.",
+  "cost_assumptions": {
+    "id": "base",
+    "fee_bps_per_side": 5,
+    "slippage_bps_per_side": 5,
+    "note": "frozen grid base scenario; sensitivity assumption, not a venue fee claim; stress scenario unchanged and must be reported if a later producer run is authorized"
+  },
+  "gross_exposure_cap": "1.0x equity",
+  "sample_construction": "Verified historical intersection of 4 underlyings with settled funding histories and 1h price histories on OKX and Gate.io USDT-margined perpetuals; no market-cap rank required for this distinct exploratory estimand; availability-selected and survivorship-limited; shorter history than the >=3-year confirmatory requirement.",
+  "coverage_summary": {
+    "venues": 2,
+    "underlyings": 4,
+    "okx_gate_funding_intersection_days": 93.6667,
+    "funding_intersection_start_utc": "2026-08-26T16:00:00Z",
+    "funding_intersection_end_utc": "2026-11-28T08:00:00Z",
+    "okx_funding_settlements_per_symbol": 284,
+    "okx_funding_earliest_utc": "2026-08-26T16:00:00Z",
+    "okx_funding_latest_utc": "2026-11-29T00:00:00Z",
+    "okx_funding_retained_days": 94,
+    "okx_funding_interval_hours": 8,
+    "gateio_funding_settlements_per_symbol": 537,
+    "gateio_funding_window_start_utc": "2026-06-03T00:00:01Z",
+    "gateio_funding_window_end_utc": "2026-11-28T16:00:00Z",
+    "gateio_funding_interval_hours": 8,
+    "gateio_funding_gap_count": 0,
+    "gateio_funding_timestamp_jitter_seconds_max": 4,
+    "gateio_candle_rows_per_symbol": 2257,
+    "gateio_candle_missing_hour_count": 0,
+    "gateio_candle_window_start_utc": "2026-08-26T16:00:00Z",
+    "gateio_candle_window_end_utc": "2026-11-28T16:00:00Z",
+    "settlement_currency": "USDT (OKX settleCcy=USDT verified; Gate.io USDT-margined namespace implies USDT settlement, no explicit settle field)",
+    "contract_identity_evidence_level": "metadata_corroborated_candidate",
+    "contract_identity_verified": false,
+    "okx_candle_coverage_status": "NOT_YET_RETRIEVED_OVER_FULL_INTERSECTION - the producer must fetch and verify OKX 1h candles through the intersection end before any signal is computed"
+  },
+  "threshold_history_eligibility": {
+    "threshold_lookback_days": 90,
+    "minimum_prior_daily_observations_required": 30,
+    "quantile_rule": "linear/type-7",
+    "at_most_one_observation_per_utc_date": "last completed hourly dispersion snapshot at or before 23:00 UTC",
+    "current_signal_date_excluded": true,
+    "fallback_allowed": false,
+    "minimum_prior_daily_observations_unchanged": true,
+    "verified_funding_intersection_days": 93.6667,
+    "estimated_signal_dates_with_at_least_30_prior_observations": 65,
+    "estimated_dates_with_full_90_prior_observations": 4,
+    "estimate_basis": "about 95 UTC dates lie in the verified funding intersection; subtract the unchanged 30-date warmup for the threshold minimum and about 90 dates for a full lookback window. Counts are arithmetic upper bounds to be recomputed from actual series by the producer, not outcome evidence.",
+    "eligible_for_threshold_computation": "NOT_YET_EVALUATED"
+  },
+  "data_gate_result": "NOT_EVALUATED_AT_PREREGISTRATION - the free-source funding intersection clears the 90-day exploratory observation floor (93.6667 days) and both venues expose 8h settled funding, but contract identity is metadata-corroborated candidate level, OKX 1h candles over the full intersection have not yet been retrieved in one artifact, and executable-price plus 30-observation eligibility have not been evaluated. The producer must record pass/fail for each before any outcome.",
+  "exclusion_rules": [
+    "no forward fill",
+    "no invented fills",
+    "settlement-timed funding only",
+    "gross exposure <= 1.0x equity",
+    "minimum 2 eligible venues",
+    "threshold excludes current signal date",
+    "unchanged 30-observation minimum for the prior-90-date threshold",
+    "no fallback threshold",
+    "compatible contract identities required (metadata-corroborated candidate level only)"
+  ],
+  "implementation_gate_result": "NOT_RUN - preregistration only; no producer run, no independent audit, no real-data ledger exists for this version",
+  "conclusion": "EXPLORATORY_ONLY / INCONCLUSIVE for inference. This manifest freezes the OKX|Gate.io estimand, its frozen FVD053 anchor values, cost assumptions, exclusion rules and observed source coverage before any calculation. The 93.6667-day funding intersection is a source-feasibility finding only, not a data-gate clearance, not a backtest and not a performance claim. The confirmatory BLOCKED_DATA_GATE status and FVD001-FVD108/FVD053 are untouched.",
+  "next_step": "Producer phase of FVD-EXPLORATORY-006: fetch and verify OKX 1h candles plus settled funding over the full 2026-08-26T16:00Z..2026-11-28T08:00Z intersection, evaluate executable-price and 30-prior-observation eligibility without relaxing the >=90-date lookback or no-fallback rule, and only then run the frozen FVD053 anchor as a descriptive ledger with independent audit. Report observed dates, settlements, venue pairs, costs and uncertainty limits; keep EXPLORATORY_ONLY/INCONCLUSIVE and compute no performance claim before the audit.",
+  "source_code_hashes": {
+    "scripts/probe_gateio_funding_depth.py": "9c4e3d9d210940af9cb593425b8ebf8fb125c2b45bd47f77eb477dbf350fd912",
+    "scripts/probe_historical_overlap.py": "606f07bb27b1b9f4e1a723b8ac42acac7f9741dd6000d6968218a37047acfa09"
+  },
+  "config_hashes": {
+    "configs/cross_venue_funding_dispersion_grid_v1.json": "6be218bc84bf118cf67c238ad1c13ef1e445658db3b1346cd64ccaccc7aa5f07"
+  },
+  "reference_probe": "research_state/gateio_funding_depth_probe_2026-11-28.json",
+  "reference_probe_sha256": "1dcc53789f933247bd504897a3dfde3e562fddbb62db98b4288d6dea6a4a79f9",
+  "output_artifacts": [
+    {
+      "path": "research_state/gateio_funding_depth_probe_2026-11-28.json",
+      "sha256": "1dcc53789f933247bd504897a3dfde3e562fddbb62db98b4288d6dea6a4a79f9"
+    },
+    {
+      "path": "research_state/historical_overlap_probe_46214988871_attempt_1.json",
+      "sha256": "a72f037faa7e9d062f427681f2cacd31de51fcc46cc0cf8a163ff2423ae7e02c"
+    }
+  ],
+  "caveats": [
+    "No backtest, signal, ledger or performance metric is computed or implied by this registration; backtest_completed and performance_metrics_computed are false.",
+    "Contract identity is metadata-corroborated candidate level only: OKX settleCcy=USDT is verified, Gate.io USDT margin/settlement is implied by the /futures/usdt namespace, and no historical lifecycle, multiplier or ticker-reuse equivalence has been compared.",
+    "The verified OKX|Gate.io funding intersection is about 93.7 days, far below the >=3-year confirmatory history requirement; this version cannot clear or relax the confirmatory BLOCKED_DATA_GATE.",
+    "Only about four signal dates can have a full 90 completed prior daily observations; most eligible dates use a shorter but never below-30 observation window. The 90-date lookback, 30-observation minimum and no-fallback rule are unchanged.",
+    "Gate.io settled-funding timestamps carry a few seconds of jitter (observed max 4s) and must be applied at their actual settlement times, not snapped or forward-filled.",
+    "Gate.io documents a 180-day funding `from` limit, so deeper Gate.io funding history was not requested; the producer must not assume availability beyond the observed window.",
+    "The sample is availability-selected and survivorship-limited, not market-cap representative, and no sealed holdout exists.",
+    "OKX 1h candle coverage over the full intersection has not yet been retrieved in a single artifact; the producer must verify it before computing any signal."
+  ]
+}

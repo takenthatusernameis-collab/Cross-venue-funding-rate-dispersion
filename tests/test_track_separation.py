@@ -76,6 +76,12 @@ class TrackSeparationTests(unittest.TestCase):
         exploratory_005 = json.loads((ROOT / "research_state/exploratory_run_manifest_2026-11-22.json").read_text())
         validate_separation(confirmatory, exploratory_005, FROZEN_DIGEST)
 
+    def test_committed_exploratory_006_pair_passes(self):
+        import json
+        confirmatory = json.loads((ROOT / "research_state/run_manifest.json").read_text())
+        exploratory_006 = json.loads((ROOT / "research_state/exploratory_run_manifest_2026-11-29.json").read_text())
+        validate_separation(confirmatory, exploratory_006, FROZEN_DIGEST)
+
     def test_confirmatory_status_must_be_blocked(self):
         bad = dict(CONFIRMATORY, status="NOT_RUN")
         with self.assertRaises(SystemExit):

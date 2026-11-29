@@ -101,10 +101,11 @@ def main() -> int:
     expl003_path = ROOT / "research_state/exploratory_run_manifest_2026-10-27.json"
     expl004_path = ROOT / "research_state/exploratory_run_manifest_2026-11-21.json"
     expl005_path = ROOT / "research_state/exploratory_run_manifest_2026-11-22.json"
+    expl006_path = ROOT / "research_state/exploratory_run_manifest_2026-11-29.json"
     grid_path = ROOT / "configs/cross_venue_funding_dispersion_grid_v1.json"
 
     for path in (confirm_path, expl_path, expl002_path, expl003_path, expl004_path,
-                 expl005_path, grid_path):
+                 expl005_path, expl006_path, grid_path):
         check(path.is_file(), f"missing required artifact {path.name}")
 
     confirmatory = load_json(confirm_path)
@@ -113,6 +114,7 @@ def main() -> int:
     exploratory_003 = load_json(expl003_path)
     exploratory_004 = load_json(expl004_path)
     exploratory_005 = load_json(expl005_path)
+    exploratory_006 = load_json(expl006_path)
     import hashlib
     digest = hashlib.sha256(grid_path.read_bytes()).hexdigest()
     validate_separation(confirmatory, exploratory, digest)
@@ -120,6 +122,7 @@ def main() -> int:
     validate_separation(confirmatory, exploratory_003, digest)
     validate_separation(confirmatory, exploratory_004, digest)
     validate_separation(confirmatory, exploratory_005, digest)
+    validate_separation(confirmatory, exploratory_006, digest)
 
     print("TRACK_SEPARATION_VALIDATION=PASS")
     return 0
