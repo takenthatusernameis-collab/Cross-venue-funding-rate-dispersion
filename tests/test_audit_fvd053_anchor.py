@@ -236,3 +236,63 @@ class AuditorScriptContractTests(unittest.TestCase):
         ledger = build_ledger()
         json.dumps(ledger)
         self.assertEqual(ledger["anchor_params"]["holding_hours"], 24)
+
+
+class SettlementCadenceGeneralizationTests(unittest.TestCase):
+    """The auditor must derive expected settlement counts from documented venue
+    cadences (Hyperliquid 1h, OKX/Gate.io 8h) rather than a hard-coded 27, and
+    must fail a ledger that under-accrues settlements for the venue pair."""
+
+    def test_expected_settlements_by_documented_cadence(self):
+        hl_okx = {"long_venue": "OKX", "short_venue": "Hyperliquid"}
+        okx_gate = {"long_venue": "OKX", "short_venue": "Gate.io"}
+        gate_okx = {"long_venue": "Gate.io", "short_venue": "OKX"}
+        self.assertEqual(auditor._expected_settlements(hl_okx, 24), 27)
+        self.assertEqual(auditor._expected_settlements(okx_gate, 24), 6)
+        self.assertEqual(auditor._expected_settlements(gate_okx, 24), 6)
+        self.assertIsNone(auditor._expected_settlements({"long_venue": "Unknown"}, 24))
+
+    def test_okx_gate_ledger_with_full_settlements_passes_invariant(self):
+        ledger = build_ledger()
+        for row in ledger["signals"]:
+            row["long_venue"], row["short_venue"] = "OKX", "Gate.io"
+            row["funding_settlements"] = 6
+        ledger["venues"] = ["OKX", "Gate.io"]
+        ledger["venue_pairs"] = [["ETH", "OKX", "Gate.io"], ["AVAX", "OKX", "Gate.io"]]
+        ledger["total_funding_settlements"] = 6 * len(ledger["signals"])
+        result = auditor.audit_ledger(ledger, None)
+        check = {c["check"]: c for c in result["checks"]}["funding_settlement_invariant"]
+        self.assertTrue(check["passed"], check["detail"])
+
+    def test_okx_gate_ledger_with_missing_settlement_fails(self):
+        ledger = build_ledger()
+        for row in ledger["signals"]:
+            row["long_venue"], row["short_venue"] = "OKX", "Gate.io"
+            row["funding_settlements"] = 4  # two 8h settlements never accrued
+        ledger["venues"] = ["OKX", "Gate.io"]
+        ledger["venue_pairs"] = [["ETH", "OKX", "Gate.io"], ["AVAX", "OKX", "Gate.io"]]
+        ledger["total_funding_settlements"] = 4 * len(ledger["signals"])
+        result = auditor.audit_ledger(ledger, None)
+        check = {c["check"]: c for c in result["checks"]}["funding_settlement_invariant"]
+        self.assertFalse(check["passed"])
+        self.assertIn("funding_settlement_invariant", result["failed_checks"])
+
+    def test_multi_pair_notional_splits_by_pair_count(self):
+        ledger = build_ledger()
+        # Two pairs on the same entry date share the 1.0x gross cap.
+        target = ledger["signals"][0]["entry_time_utc"]
+        for row in ledger["signals"]:
+            row["entry_time_utc"] = target
+            row["exit_time_utc"] = "2026-09-21T23:00:00Z"
+        for row in ledger["signals"]:
+            row["notional_per_leg"] = 2500.0
+            row["gross_exposure"] = 5000.0
+        ledger["dates_with_signal"] = 1
+        ledger["signal_count"] = 2
+        ledger["dates_total"] = 97
+        ledger["dates_with_no_signal"] = 96
+        ledger["dates_threshold_ineligible"] = 61
+        ledger["dates_threshold_eligible_no_signal"] = 35
+        result = auditor.audit_ledger(ledger, None)
+        check = {c["check"]: c for c in result["checks"]}["equal_notional_and_cap"]
+        self.assertTrue(check["passed"], check["detail"])

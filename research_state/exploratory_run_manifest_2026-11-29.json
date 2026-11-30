@@ -119,7 +119,7 @@
   ],
   "implementation_gate_result": "NOT_RUN - preregistration only; no producer run, no independent audit, no real-data ledger exists for this version",
   "conclusion": "EXPLORATORY_ONLY / INCONCLUSIVE for inference. This manifest freezes the OKX|Gate.io estimand, its frozen FVD053 anchor values, cost assumptions, exclusion rules and observed source coverage before any calculation. The 93.6667-day funding intersection is a source-feasibility finding only, not a data-gate clearance, not a backtest and not a performance claim. The confirmatory BLOCKED_DATA_GATE status and FVD001-FVD108/FVD053 are untouched.",
-  "next_step": "Run the frozen FVD053 anchor on the OKX|Gate.io pair as a descriptive exploratory ledger with an independent audit. The existing scripts/run_fvd053_anchor.py supports only Hyperliquid|OKX, so add a bounded venue-pair-parameterised producer (or a new OKX|Gate.io producer) that reuses the verification-series digests, keeps every frozen FVD053 parameter, the 90-date lookback, 30-observation minimum and no-fallback rule unchanged, and reports skipped_missing_candles, skipped_missing_funding, threshold-eligibility counts and cost sensitivity with status EXPLORATORY_ONLY/INCONCLUSIVE and no performance claim before the audit.",
+  "next_step": "Report the audited OKX|Gate.io descriptive exploratory ledger in HANDOFF.md with no performance claim; keep status EXPLORATORY_ONLY/INCONCLUSIVE and confirmatory_status_preserved=BLOCKED_DATA_GATE. Next measurable technical task: extend the zero-tolerance provenance verifier (scripts/verify_fvd053_series_digests.py pattern) to the OKX|Gate.io ledger series \u2014 re-fetch OKX/Gate.io funding and 1h candles, recompute the persisted dispersion_evidence, selection_evidence and per-settlement funding_evidence, and record exact matches/mismatches by date and underlying.",
   "source_code_hashes": {
     "scripts/probe_gateio_funding_depth.py": "9c4e3d9d210940af9cb593425b8ebf8fb125c2b45bd47f77eb477dbf350fd912",
     "scripts/probe_historical_overlap.py": "606f07bb27b1b9f4e1a723b8ac42acac7f9741dd6000d6968218a37047acfa09"
@@ -141,6 +141,14 @@
     {
       "path": "research_state/fvd_exploratory_006_coverage_gate_2026-11-29.json",
       "sha256": "75c3fe6a68a7bc8704c44c2fe44637565846cc09aeaafa1e625b4daadc789e61"
+    },
+    {
+      "path": "research_state/fvd053_anchor_run_okx_gateio_2026-11-30.json",
+      "sha256": "3ebb56f72f380b08aa690c2eac2a48088fa4e7c92f2ac7bbee90913d6e22d5e0"
+    },
+    {
+      "path": "research_state/fvd053_anchor_audit_okx_gateio_2026-11-30.json",
+      "sha256": "beb13be73242dd1c0294d4d520bca6a9fdaef645d39c1078e6c8566f890349c8"
     }
   ],
   "caveats": [
@@ -155,37 +163,126 @@
     "Producer-prerequisite evidence appended 2026-11-29T10:35:00Z: research_state/fvd_exploratory_006_coverage_gate_2026-11-29.json (sha256 75c3fe6a68a7bc8704c44c2fe44637565846cc09aeaafa1e625b4daadc789e61) shows OKX and Gate.io settled-funding completeness (282/282 expected settlements per symbol), 1h candle completeness (2273/2273 hours per symbol, 0 gaps, 0 duplicates), 63 threshold-eligible dates with both-leg entry/exit prices, and contract identity still CANDIDATE_NOT_VERIFIED. The earlier coverage_summary.okx_candle_coverage_status=NOT_YET_RETRIEVED is superseded by this appendix; no preregistered parameter or rule changed and no signal/outcome was computed."
   ],
   "post_registration_evidence": {
-    "recorded_at_utc": "2026-11-29T10:35:00Z",
-    "artifact": "research_state/fvd_exploratory_006_coverage_gate_2026-11-29.json",
-    "sha256": "75c3fe6a68a7bc8704c44c2fe44637565846cc09aeaafa1e625b4daadc789e61",
-    "run_type": "fvd_exploratory_006_coverage_gate",
-    "supersedes_note": "This appendix records producer-prerequisite evidence obtained after the 2026-11-29T02:35:00Z preregistration. It does not rewrite the preregistered estimand, anchor parameters, threshold rule or cost assumptions; the earlier coverage_summary and data_gate_result fields are preserved as the preregistration vintage.",
-    "gate_results": {
-      "funding_completeness_gate": "PASS",
-      "candle_completeness_gate": "PASS",
-      "threshold_history_gate": "PASS",
-      "executable_price_gate": "PASS",
-      "contract_identity_gate": "CANDIDATE_NOT_VERIFIED"
+    "anchor_exercised": false,
+    "anchor_producer": {
+      "anchor_exercised": true,
+      "artifact": "research_state/fvd053_anchor_run_okx_gateio_2026-11-30.json",
+      "attribution": {
+        "total_fees": 340.0,
+        "total_funding_cash_flow": 7.865809525228,
+        "total_net_pnl": -683.1374385359619,
+        "total_price_basis_pnl": -11.003248061189908,
+        "total_slippage": 340.0
+      },
+      "backtest_completed": false,
+      "cost_sensitivity": {
+        "base_fee_slippage_bps": [
+          5.0,
+          5.0
+        ],
+        "base_net_return": -0.06831374385359619,
+        "optimistic_fee_slippage_bps": [
+          2.0,
+          2.0
+        ],
+        "optimistic_net_return": -0.02751374385359619,
+        "stress_fee_slippage_bps": [
+          10.0,
+          10.0
+        ],
+        "stress_net_return": -0.1363137438535962
+      },
+      "dates_threshold_eligible_no_signal": 24,
+      "dates_threshold_ineligible": 35,
+      "dates_total": 94,
+      "dates_with_signal": 35,
+      "note": "Top-level anchor_exercised/anchor_result fields preserve the 2026-11-29T02:35Z preregistration vintage; this appendix records the later producer run.",
+      "observed_at_utc": "2026-11-30T22:41:33.312016Z",
+      "performance_metrics_computed": false,
+      "recorded_at_utc": "2026-11-30T22:36:41.758617Z",
+      "run_type": "fvd053_anchor_exploratory",
+      "selected_underlying_dates": 35,
+      "sha256": "3ebb56f72f380b08aa690c2eac2a48088fa4e7c92f2ac7bbee90913d6e22d5e0",
+      "signal_count": 34,
+      "skipped_missing_candles": 0,
+      "skipped_missing_funding": 1,
+      "status": "EXPLORATORY_ONLY",
+      "total_funding_settlements": 204,
+      "underlying_dates_threshold_eligible": 236,
+      "venue_pairs": [
+        [
+          "AVAX",
+          "Gate.io",
+          "OKX"
+        ],
+        [
+          "AVAX",
+          "OKX",
+          "Gate.io"
+        ],
+        [
+          "BTC",
+          "Gate.io",
+          "OKX"
+        ],
+        [
+          "ETH",
+          "Gate.io",
+          "OKX"
+        ],
+        [
+          "ETH",
+          "OKX",
+          "Gate.io"
+        ],
+        [
+          "SOL",
+          "Gate.io",
+          "OKX"
+        ]
+      ]
     },
-    "threshold_eligible_dates": 63,
-    "dates_with_both_leg_entry_exit_prices": 63,
+    "artifact": "research_state/fvd_exploratory_006_coverage_gate_2026-11-29.json",
+    "backtest_completed": false,
+    "candle_window_utc": [
+      "2026-08-26T16:00:00Z",
+      "2026-11-29T08:00:00Z"
+    ],
     "dates_evaluated": 94,
+    "dates_with_both_leg_entry_exit_prices": 63,
     "dates_with_dispersion": 93,
     "funding_window_utc": [
       "2026-08-26T16:00:00Z",
       "2026-11-28T08:00:00Z"
     ],
-    "candle_window_utc": [
-      "2026-08-26T16:00:00Z",
-      "2026-11-29T08:00:00Z"
-    ],
+    "gate_results": {
+      "candle_completeness_gate": "PASS",
+      "contract_identity_gate": "CANDIDATE_NOT_VERIFIED",
+      "executable_price_gate": "PASS",
+      "funding_completeness_gate": "PASS",
+      "threshold_history_gate": "PASS"
+    },
+    "independent_audit": {
+      "artifact": "research_state/fvd053_anchor_audit_okx_gateio_2026-11-30.json",
+      "checks_passed": 25,
+      "failed_checks": [],
+      "label_defects": 0,
+      "manifest_sha256_match": true,
+      "recorded_at_utc": "2026-11-30T22:41:39.027436Z",
+      "scope": "arithmetic/identity audit of the descriptive exploratory ledger only; no performance metric recomputed or claimed",
+      "sha256": "beb13be73242dd1c0294d4d520bca6a9fdaef645d39c1078e6c8566f890349c8",
+      "verdict": "PASS"
+    },
     "okx_candle_coverage_status": "VERIFIED_0_MISSING_HOURS_2273_OF_2273_PER_SYMBOL",
-    "signal_computed": false,
-    "backtest_completed": false,
     "performance_metrics_computed": false,
-    "anchor_exercised": false,
     "producer_script_sha256": {
       "scripts/verify_okx_gateio_overlap_gate.py": "9bff639810bc87439c051429a72d6677883cf7df56140e394d42f19c8d888028"
-    }
+    },
+    "recorded_at_utc": "2026-11-29T10:35:00Z",
+    "run_type": "fvd_exploratory_006_coverage_gate",
+    "sha256": "75c3fe6a68a7bc8704c44c2fe44637565846cc09aeaafa1e625b4daadc789e61",
+    "signal_computed": false,
+    "supersedes_note": "This appendix records producer-prerequisite evidence obtained after the 2026-11-29T02:35:00Z preregistration. It does not rewrite the preregistered estimand, anchor parameters, threshold rule or cost assumptions; the earlier coverage_summary and data_gate_result fields are preserved as the preregistration vintage.",
+    "threshold_eligible_dates": 63
   }
 }

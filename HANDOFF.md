@@ -1,3 +1,69 @@
+## Linked probes 46331371541/46387453516/46526533889 (OKX 278 rows/symbol, start advanced to 2026-08-30, OKX+Binance now 62.3d <90); executed and audited the frozen FVD053 anchor on OKX|Gate.io as a descriptive exploratory ledger (2026-11-30T22:24Z)
+
+Per the requested `prompts/autonomous_free_data_gate_unblocking_v2_5.md` and the active directive in `AGENTS.md` (which points to `prompts/autonomous_free_data_gate_unblocking_v3_3.md`), and AGENTS.md adaptive research-gate policy v1 §4-5 (complete the next bounded no-cost task rather than another blocker memo): HEAD `28be814`, tree clean at session start. Probe `research_state/historical_overlap_probe_46526533889_attempt_1.json` was committed 34 s before this session (`observed_at_utc` `2026-11-30T22:23:45.755595Z`, sha256 `cf26f8f50992f56b0842f64d6dbe8e870da858e7db47de6ca887848570572f75`) and was unlinked together with two intermediate probes, so five `tests/test_historical_overlap_probe.py` coverage assertions failed at HEAD. Linking the probes and recomputing coverage honestly was the first measurable action; the second was the registered next step: execute the frozen FVD053 anchor on the preregistered OKX|Gate.io estimand and audit it. No paid data, no credentials, no live/paper trading, no workflow edits, no frozen artifact or frozen rule altered, no gate relaxed, no performance claim.
+
+### Actions performed
+
+1. **Linked probes `46331371541` (2026-11-30T00:51:53Z), `46387453516` (2026-11-30T09:07:00Z) and `46526533889` (2026-11-30T22:23:45Z)** into `research_state/exploratory_run_manifest_2026-10-27.json` (FVD-EXPLORATORY-003): `reference_probe`/`reference_probe_sha256`, `last_updated_utc`, three `output_artifacts` entries (path/sha256 only), an appended provenance caveat, and refreshed coverage narrative fields.
+2. **Recomputed coverage from the newest probe JSON, not the prior handoff:** `okx_funding_settlements` 286 -> **278** for all four symbols, `okx_funding_retained_days` 95 -> **92** (92.33 measured), earliest `2026-08-30T08:00Z`, latest `2026-11-30T16:00Z`. Because OKX retention rolled forward 4 days, `common_funding_start_utc` and the panel-binding start advanced from `2026-08-26T16:00Z` to **`2026-08-30T08:00Z`**, so the OKX+Binance intersection fell from 66.0 to **62.3 days** (end bound unchanged at `2026-10-31T16:00Z`). `common_days`, `common_days_panel_binding` and `prior_daily_observations_available` -> **62**; `eligible_for_threshold_computation` stays `false`. The deliberately-stale `threshold_history_eligibility.common_days` stays 72 (a test asserts it differs from the authoritative value).
+3. **Added a venue-pair-parameterised producer** `scripts/run_fvd053_anchor_okx_gateio.py` for FVD-EXPLORATORY-006. It reuses the already verified bounded free-source fetchers from `scripts/verify_okx_gateio_overlap_gate.py` and the frozen signal primitives; FVD053 parameters, the 90-date lookback, the 30-observation minimum, type-7 quantile and the no-fallback rule are unchanged. Funding is accrued only at each venue's actual settlement timestamps in (entry, exit]; if any expected 8h slot in the hold is missing, the pair is **skipped** with `incomplete_funding_settlements` instead of accruing partial funding.
+4. **Executed the producer live** on free public endpoints: `research_state/fvd053_anchor_run_okx_gateio_2026-11-30.json` (sha256 `3ebb56f72f380b08aa690c2eac2a48088fa4e7c92f2ac7bbee90913d6e22d5e0`), registered in `research_state/exploratory_run_manifest_2026-11-29.json` (`anchor_producer` appendix; the preregistered estimand/anchor/threshold/cost blocks are preserved untouched).
+5. **Generalised the independent auditor** `scripts/audit_fvd053_anchor.py` only where the frozen HL|OKX fixture was hard-coded: expected per-signal settlement counts now come from documented venue cadences (HL 1h, OKX/Gate.io 8h) instead of `== [27]`, notional is derived from the number of pairs sharing each entry date, the row-count invariant reconciles executed rows with persisted `date_detail` selections and skip counts, and the peak-to-trough label check is dimensionally consistent. No identity, cost, threshold or exposure tolerance was weakened. Added 4 adversarial regression tests.
+6. **Produced the independent audit** `research_state/fvd053_anchor_audit_okx_gateio_2026-11-30.json` (sha256 `beb13be73242dd1c0294d4d520bca6a9fdaef645d39c1078e6c8566f890349c8`): `verdict=PASS`, **25/25 checks**, 0 failed, 0 label defects, `manifest_sha256_match=true`. Added 5 offline producer tests (`tests/test_run_fvd053_anchor_okx_gateio.py`).
+
+### Verified findings (this session, free public endpoints only)
+
+- Probe `46526533889`: `SOURCE_PROBE_COMPLETED`, `historical_coverage_gate=NOT_PASSED_BY_COVERAGE_PROBE`, `original_confirmatory_gate=BLOCKED_DATA_GATE`, `backtest_completed=false`, `performance_metrics_computed=false`. OKX funding **278 rows for each of BTC/ETH/SOL/AVAX**, earliest `2026-08-30T08:00Z`, latest `2026-11-30T16:00Z`, `stop_reason=page_not_full`, 0 duplicates. OKX+Binance funding intersection is **62.33 days** (<90); contract identity remains `candidate` for all four (`hl_settle_known=false`, `settlement_match=false`).
+- **FVD-EXPLORATORY-006 OKX|Gate.io ledger (`2026-08-26T16:00Z` -> `2026-11-28T08:00Z`):** 94 UTC dates evaluated, 35 dates with at least one threshold-eligible selection, **34 executed equal-notional pairs** (one additional selected pair on `2026-11-27T23:00Z` for AVAX was skipped because the verified funding series ends at `2026-11-28T08:00Z` and two 8h settlements in the hold could not be accrued — no partial funding was invented). `skipped_missing_candles=0`, `skipped_missing_funding=1`, 35 dates threshold-ineligible, 0 dates threshold-eligible-without-signal, 204 funding settlements, **6 venue pairs** (all four underlyings, both long/short directions observed).
+- Descriptive attribution (this is a ledger description, **not** a performance estimate and not an edge): price/basis `-11.0032`, funding cash flow `+7.8658`, fees `-340.0`, slippage `-340.0`, net `-683.14` on 10,000 equity. **34 overlapping 24h episodes, ~62 usable days, one venue pair and candidate-level contract identity, so no uncertainty estimate or inference is reported.** Cost sensitivity: base (5/5 bps) `-0.0683`, optimistic (2/2 bps) `-0.0275`, stress (10/10 bps) `-0.1363`. The frozen anchor is fully cost-dominated on this short, single-pair, availability-selected sample.
+- Coverage honesty: OKX funding has **11 missing expected 8h settlements per symbol** at the start of the preregistered window because retention rolled forward past `2026-08-26`; those dates have no OKX observations and therefore no dispersion. Gate.io funding has 0 missing settlements; both venues have 0 missing 1h candle hours over the fetch window.
+
+### Validation commands run this session (all PASS, exit 0)
+
+- `python3 -m compileall -q src scripts tests` = OK
+- `PYTHONPATH=src python3 -m unittest tests.test_historical_overlap_probe` = OK (120 tests; 5 failed at HEAD before linkage)
+- `PYTHONPATH=src:scripts python3 -m unittest tests.test_audit_fvd053_anchor` = OK (22 tests)
+- `PYTHONPATH=src:scripts python3 -m unittest tests.test_run_fvd053_anchor_okx_gateio` = OK (5 tests)
+- `PYTHONPATH=src python3 -m unittest discover -s tests` = `Ran 755 tests ... OK`
+- `PYTHONPATH=src python3 scripts/validate_research.py` = RESEARCH_VALIDATION=PASS (GRID_CONFIGURATIONS=108, PRIMARY_ANCHOR=FVD053, INITIAL_RUN_STATUS=NOT_RUN, PERFORMANCE_METRICS_COMPUTED=false); printed FAIL lines are its negative fixtures
+- `PYTHONPATH=src:scripts python3 scripts/validate_all.py` = ALL_VALIDATIONS=PASS count=25
+- `python3 scripts/validate_skills.py` = SKILLS_VALIDATION=PASS count=4
+- `PYTHONPATH=src python3 scripts/should_run_historical_probe.py` = `should_run=false`, `next_eligible_at_utc=2026-12-01T04:23:45.755595Z`
+- `scripts/audit_fvd053_anchor.py --artifact ... --manifest ...` = FVD053_ANCHOR_AUDIT=PASS checks=25 failed=0 label_defects=0
+- `git diff --check` = clean
+
+### Frozen artifacts verified unchanged (sha256, this session)
+
+- `configs/cross_venue_funding_dispersion_grid_v1.json` = `6be218bc84bf118cf67c238ad1c13ef1e445658db3b1346cd64ccaccc7aa5f07` OK
+- `research_state/run_manifest.json` = `4f162ce128c741434addf6aa2fa7c7dbf1bf189d4a81b8893ed96899412c7aaf` (BLOCKED_DATA_GATE) OK
+- `research_state/fvd053_anchor_run_2026-11-22.json` = `4f456b2b7b6c564c67e3e6f9bb5a3465e3cfe6988554039b444b9ff445b32782` (immutable) OK
+- `research_state/fvd053_anchor_audit_2026-11-22.json` = `e37b6407064c4bb22e7d7a831a81c200019908237014bc575a333d82281d96e6` (immutable) OK
+- Probes `46252298676`, `46297201180`, `gateio_funding_depth_probe_2026-11-28.json` and the `fvd053_*` verification artifacts were not edited OK
+
+### Changed files (working tree)
+
+- `research_state/exploratory_run_manifest_2026-10-27.json` — probe relink (3 probes), 62.3-day coverage correction, narrative/caveat update
+- `research_state/exploratory_run_manifest_2026-11-29.json` — FVD-EXPLORATORY-006 `anchor_producer` and `independent_audit` appendices, output_artifacts, next_step (preregistered blocks unchanged)
+- `research_state/fvd053_anchor_run_okx_gateio_2026-11-30.json` — new, sha256 `3ebb56f72f380b08aa690c2eac2a48088fa4e7c92f2ac7bbee90913d6e22d5e0`
+- `research_state/fvd053_anchor_audit_okx_gateio_2026-11-30.json` — new, sha256 `beb13be73242dd1c0294d4d520bca6a9fdaef645d39c1078e6c8566f890349c8`
+- `scripts/run_fvd053_anchor_okx_gateio.py` — new venue-pair producer (free sources, fail-closed settlement guard)
+- `scripts/audit_fvd053_anchor.py` — venue-cadence settlement invariant, multi-pair notional split, stronger row reconciliation
+- `tests/test_run_fvd053_anchor_okx_gateio.py` — new, 5 offline tests
+- `tests/test_audit_fvd053_anchor.py` — 4 generalization regression tests
+- `HANDOFF.md` — this section
+
+### Status
+
+- **Track A (confirmatory):** `BLOCKED_DATA_GATE` — FVD001–FVD108 + FVD053 frozen; no backtest, no performance metrics; >=3-year PIT market-cap gate structurally blocked.
+- **Track B:** FVD-EXPLORATORY-003 (OKX+Binance) `EXPLORATORY_ONLY`/`INCONCLUSIVE`, funding intersection now **62.3 days** (<90, shrinking as OKX retention rolls), anchor NOT exercised. FVD-EXPLORATORY-004/005 unchanged. **FVD-EXPLORATORY-006** is now `EXPLORATORY_ONLY`/`INCONCLUSIVE` with `anchor_exercised=true` in the post-registration appendix, a producer ledger and a PASS audit; `backtest_completed=false`, `performance_metrics_computed=false`, `contract_identity_evidence_level=metadata_corroborated_candidate`. No performance claim is made and no gate is cleared.
+- Cooldown: next coverage probe eligible after `2026-12-01T04:23:45.755595Z`.
+
+### Next measurable task
+
+Extend the zero-tolerance provenance verifier to the OKX|Gate.io ledger: add a bounded verifier (new script or extension of `scripts/verify_fvd053_series_digests.py`) that re-fetches the OKX/Gate.io funding rows and 1h candles over `2026-08-26T16:00Z` -> `2026-11-29T08:00Z`, then recomputes and byte-compares the persisted `dispersion_evidence`, `selection_evidence`, per-settlement `funding_evidence` (venue, side, timestamp, original rate, 8h normalization, cash flow) and `series_digests`. Acceptance check: a new artifact reports every date/underlying dispersion, threshold and settlement row matched, or a documented mismatch with date, underlying, both values and the retention reason; any date whose OKX inputs predate current retention is labelled, never silently skipped. Do NOT promote, do NOT relax the >=3-year PIT market-cap gate, the 90-date lookback, the 30-observation minimum or the no-fallback rule, do NOT edit FVD-EXPLORATORY-003/005 or frozen confirmatory artifacts, and relink the next committed controller probe after `2026-12-01T04:23:45Z`. No paid data, credentials, live/paper trading, or workflow edits.
+
+---
+
 ## Linked probe 46252298676 (OKX 285 rows/symbol, start 2026-08-26 unchanged, OKX+Binance still 66.0d <90); fixed the red OKX|Gate.io verifier and executed the FVD-EXPLORATORY-006 producer prerequisite live — all four gates PASS, 63 price-complete eligible dates (2026-11-29T10:40Z)
 
 Per the requested `prompts/autonomous_free_data_gate_unblocking_v2_5.md` and the active directive in `AGENTS.md` (which points to `prompts/autonomous_free_data_gate_unblocking_v3_3.md`), and AGENTS.md adaptive research-gate policy v1 §4-5 (complete the next bounded no-cost task rather than another blocker memo): HEAD `539e027`, tree clean at session start. The controller had committed probe `research_state/historical_overlap_probe_46252298676_attempt_1.json` (observed_at_utc `2026-11-29T10:26:41.669209Z`, sha256 `1310cc8b60291dbe3f7d23dd021782e67f35d5692940af6cd47d5fe3b79d0e34`) but it was unlinked, so `tests/test_historical_overlap_probe.py::test_okx_funding_settlements_matches_manifest` failed (284 != 285). The checkpointed `scripts/verify_okx_gateio_overlap_gate.py` was also non-functional at HEAD (3 of 13 of its own tests failed), so it could not have produced the -006 producer prerequisite. No paid data, no credentials, no live/paper trading, no workflow edits, no frozen artifact or frozen rule altered, no performance claim.

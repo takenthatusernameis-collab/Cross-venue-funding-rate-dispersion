@@ -100,6 +100,27 @@ def _price_pnl(row, notional):
     return long_pnl + short_pnl
 
 
+# Documented settlement cadences of each venue used by a cross-venue funding pair.
+# Kept independent of the artifact under audit so a producer cannot weaken the
+# expected settlement count by writing its own interval table.
+VENUE_FUNDING_INTERVAL_HOURS = {"Hyperliquid": 1.0, "OKX": 8.0, "Gate.io": 8.0}
+
+
+def _expected_settlements(row, holding_hours):
+    """Number of settlement slots inside (entry, exit] for both legs."""
+    if not _is_num(holding_hours) or holding_hours <= 0:
+        return None
+    total = 0
+    for venue in (row.get("long_venue"), row.get("short_venue")):
+        interval = VENUE_FUNDING_INTERVAL_HOURS.get(venue)
+        if interval is None:
+            return None
+        if int(holding_hours) % int(interval) != 0:
+            return None
+        total += int(holding_hours // interval)
+    return total
+
+
 def _linear_quantile(values, percentile, minimum_observations):
     """Independent Type-7/linear quantile; no fallback when samples are insufficient."""
     clean = sorted(float(v) for v in values)
@@ -330,10 +351,30 @@ def audit_ledger(doc: dict, manifest: dict | None = None, tolerance: float = TOL
         },
     )
 
+    date_detail = doc.get("date_detail") or []
+    if date_detail:
+        dates_with_selection = sum(1 for d in date_detail if d.get("selected"))
+        total_selected = sum(len(d.get("selected") or []) for d in date_detail)
+        rows_ok = (
+            len(signals) == doc.get("signal_count")
+            and dates_with_selection == doc.get("dates_with_signal")
+            and total_selected
+            == len(signals) + (doc.get("skipped_missing_candles") or 0)
+            + (doc.get("skipped_missing_funding") or 0)
+        )
+    else:
+        dates_with_selection = doc.get("dates_with_signal")
+        total_selected = doc.get("signal_count")
+        rows_ok = len(signals) == doc.get("signal_count") == doc.get("dates_with_signal")
     record(
         "row_count_invariants",
-        len(signals) == doc.get("signal_count") == doc.get("dates_with_signal"),
-        {"rows": len(signals), "signal_count": doc.get("signal_count"), "dates_with_signal": doc.get("dates_with_signal")},
+        rows_ok,
+        {"rows": len(signals), "signal_count": doc.get("signal_count"),
+         "dates_with_signal": doc.get("dates_with_signal"),
+         "dates_with_selection_recomputed": dates_with_selection,
+         "selected_underlying_dates_recomputed": total_selected,
+         "skipped_missing_candles": doc.get("skipped_missing_candles"),
+         "skipped_missing_funding": doc.get("skipped_missing_funding")},
     )
 
     record(
@@ -383,24 +424,48 @@ def audit_ledger(doc: dict, manifest: dict | None = None, tolerance: float = TOL
     )
 
     settlement_counts = sorted({row.get("funding_settlements") for row in signals})
+    settlement_errors = []
+    for row in signals:
+        expected = _expected_settlements(row, holding)
+        if expected is None or row.get("funding_settlements") != expected:
+            settlement_errors.append(
+                f"{row.get('underlying')} {row.get('entry_time_utc')}: "
+                f"{row.get('funding_settlements')} != {expected}"
+            )
     record(
         "funding_settlement_invariant",
-        settlement_counts == [27]
+        not settlement_errors
         and sum(row.get("funding_settlements", 0) for row in signals) == doc.get("total_funding_settlements"),
-        {"per_signal_settlements": settlement_counts, "total": doc.get("total_funding_settlements")},
+        {"per_signal_settlements": settlement_counts,
+         "violations": settlement_errors[:5], "count": len(settlement_errors),
+         "total": doc.get("total_funding_settlements")},
     )
 
     exposure_errors = []
+    multipliers = params.get("gross_multiple")
+    pairs_per_date: dict[str, int] = {}
     for row in signals:
+        pairs_per_date[row.get("entry_time_utc")] = pairs_per_date.get(row.get("entry_time_utc"), 0) + 1
+    for row in signals:
+        n_pairs = pairs_per_date.get(row.get("entry_time_utc"), 1)
         notional = row.get("notional_per_leg")
-        if not _is_num(notional) or not _close(notional, 5000.0):
+        expected_notional = (
+            equity * multipliers / (2.0 * n_pairs)
+            if _is_num(equity) and _is_num(multipliers) else None
+        )
+        if not _is_num(notional) or not _close(notional, expected_notional):
             exposure_errors.append("notional_per_leg")
         if not _close(row.get("gross_exposure"), 2 * notional if _is_num(notional) else None):
             exposure_errors.append("gross_exposure != 2*notional")
-        if _is_num(equity) and _is_num(params.get("gross_multiple")):
-            if not _close(row.get("gross_exposure"), equity * params["gross_multiple"]):
-                exposure_errors.append("gross_exposure != equity*gross_multiple")
-    record("equal_notional_and_cap", not exposure_errors, {"violations": exposure_errors[:5], "count": len(exposure_errors)})
+    for entry_time, n_pairs in pairs_per_date.items():
+        deployed = sum(r.get("gross_exposure") or 0.0 for r in signals
+                       if r.get("entry_time_utc") == entry_time)
+        if _is_num(equity) and _is_num(multipliers):
+            if deployed > equity * multipliers + tolerance:
+                exposure_errors.append(f"{entry_time} aggregate gross exposure exceeds cap")
+    record("equal_notional_and_cap", not exposure_errors,
+           {"violations": exposure_errors[:5], "count": len(exposure_errors),
+            "pairs_per_date": sorted(set(pairs_per_date.values()))})
 
     price_errors = []
     fee_errors = []
@@ -530,9 +595,13 @@ def audit_ledger(doc: dict, manifest: dict | None = None, tolerance: float = TOL
     )
 
     peak_pct = doc.get("peak_to_trough_decline_pct_of_equity")
-    expected_pct = abs(expected_net_return) * 100.0 if _is_num(expected_net_return) else None
+    peak_decline = doc.get("peak_to_trough_decline")
+    if _is_num(peak_decline) and _is_num(equity) and equity:
+        expected_pct = 100.0 * peak_decline / equity
+    else:
+        expected_pct = None
     label_defects = []
-    if not _close(peak_pct, expected_pct, 1e-9):
+    if expected_pct is not None and not _close(peak_pct, expected_pct, 1e-9):
         label_defects.append(
             {
                 "field": "peak_to_trough_decline_pct_of_equity",

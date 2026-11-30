@@ -1,0 +1,292 @@
+{
+  "audit_type": "independent_fvd053_anchor_ledger_recomputation",
+  "auditor": "scripts/audit_fvd053_anchor.py (no import of scripts/run_fvd053_anchor.py)",
+  "checks": [
+    {
+      "check": "document_status",
+      "detail": {
+        "backtest_completed": false,
+        "confirmatory_status_preserved": "BLOCKED_DATA_GATE",
+        "performance_metrics_computed": false,
+        "status": "EXPLORATORY_ONLY"
+      },
+      "passed": true
+    },
+    {
+      "check": "row_count_invariants",
+      "detail": {
+        "dates_with_selection_recomputed": 35,
+        "dates_with_signal": 35,
+        "rows": 34,
+        "selected_underlying_dates_recomputed": 35,
+        "signal_count": 34,
+        "skipped_missing_candles": 0,
+        "skipped_missing_funding": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "selection_partition",
+      "detail": {
+        "dates_threshold_eligible_no_signal": 24,
+        "dates_threshold_ineligible": 35,
+        "dates_total": 94,
+        "dates_with_no_signal": 59,
+        "dates_with_signal": 35
+      },
+      "passed": true
+    },
+    {
+      "check": "no_skipped_rows",
+      "detail": {
+        "skipped": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "entry_exit_timing",
+      "detail": {
+        "count": 0,
+        "violations": []
+      },
+      "passed": true
+    },
+    {
+      "check": "one_signal_per_date",
+      "detail": {
+        "rows": 34,
+        "unique_entry_times": 34
+      },
+      "passed": true
+    },
+    {
+      "check": "funding_settlement_invariant",
+      "detail": {
+        "count": 0,
+        "per_signal_settlements": [
+          6
+        ],
+        "total": 204,
+        "violations": []
+      },
+      "passed": true
+    },
+    {
+      "check": "equal_notional_and_cap",
+      "detail": {
+        "count": 0,
+        "pairs_per_date": [
+          1
+        ],
+        "violations": []
+      },
+      "passed": true
+    },
+    {
+      "check": "price_basis_pnl_recomputed",
+      "detail": {
+        "count": 0,
+        "violations": []
+      },
+      "passed": true
+    },
+    {
+      "check": "fees_and_slippage_recomputed",
+      "detail": {
+        "count": 0,
+        "violations": []
+      },
+      "passed": true
+    },
+    {
+      "check": "per_signal_net_identity",
+      "detail": {
+        "count": 0,
+        "violations": []
+      },
+      "passed": true
+    },
+    {
+      "check": "aggregate_totals",
+      "detail": {
+        "total_fees": {
+          "recomputed": 340.0,
+          "recorded": 340.0
+        },
+        "total_funding_cash_flow": {
+          "recomputed": 7.865809525228,
+          "recorded": 7.865809525228
+        },
+        "total_net_pnl": {
+          "recomputed": -683.1374385359619,
+          "recorded": -683.1374385359619
+        },
+        "total_price_basis_pnl": {
+          "recomputed": -11.003248061189908,
+          "recorded": -11.003248061189908
+        },
+        "total_slippage": {
+          "recomputed": 340.0,
+          "recorded": 340.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "check": "turnover_recomputed",
+      "detail": {
+        "recomputed": 680000.0,
+        "recorded": 680000.0
+      },
+      "passed": true
+    },
+    {
+      "check": "average_gross_exposure_recomputed",
+      "detail": {
+        "recomputed": 10000.0,
+        "recorded": 10000.0
+      },
+      "passed": true
+    },
+    {
+      "check": "return_identities",
+      "detail": {
+        "gross_price_return": {
+          "recomputed": -0.0011003248061189908,
+          "recorded": -0.0011003248061189908
+        },
+        "net_return": {
+          "recomputed": -0.06831374385359619,
+          "recorded": -0.06831374385359619
+        },
+        "peak_to_trough_decline": {
+          "recomputed_abs": 0.06831374385359619,
+          "recorded": 0.0683137438535962
+        }
+      },
+      "passed": true
+    },
+    {
+      "check": "cost_sensitivity_arithmetic",
+      "detail": {
+        "base": {
+          "recomputed": -0.06831374385359619,
+          "recorded": -0.06831374385359619
+        },
+        "optimistic": {
+          "recomputed": -0.027513743853596187,
+          "recorded": -0.02751374385359619
+        },
+        "stress": {
+          "recomputed": -0.13631374385359618,
+          "recorded": -0.1363137438535962
+        }
+      },
+      "passed": true
+    },
+    {
+      "check": "per_signal_volatility_definition",
+      "detail": {
+        "recomputed_sample_stdev": 0.00011020017313984009,
+        "recorded": 0.00011020017313984009
+      },
+      "passed": true
+    },
+    {
+      "check": "per_underlying_counts",
+      "detail": {
+        "manifest": null,
+        "recomputed": {
+          "AVAX": 18,
+          "BTC": 4,
+          "ETH": 8,
+          "SOL": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "check": "venue_pair_membership",
+      "detail": {
+        "count": 0,
+        "venues": [
+          "OKX",
+          "Gate.io"
+        ],
+        "violations": []
+      },
+      "passed": true
+    },
+    {
+      "check": "evidence_funding_recomputed",
+      "detail": {
+        "count": 0,
+        "violations": []
+      },
+      "passed": true
+    },
+    {
+      "check": "evidence_candle_prices",
+      "detail": {
+        "count": 0,
+        "violations": []
+      },
+      "passed": true
+    },
+    {
+      "check": "evidence_dispersion_thresholds",
+      "detail": {
+        "count": 0,
+        "violations": []
+      },
+      "passed": true
+    },
+    {
+      "check": "evidence_selection_rule",
+      "detail": {
+        "count": 0,
+        "dates_total": 94,
+        "signal_dates": 35,
+        "violations": []
+      },
+      "passed": true
+    },
+    {
+      "check": "evidence_dispersion_from_observations",
+      "detail": {
+        "count": 0,
+        "violations": []
+      },
+      "passed": true
+    },
+    {
+      "check": "evidence_series_digests",
+      "detail": {
+        "count": 0,
+        "violations": []
+      },
+      "passed": true
+    }
+  ],
+  "economic_claim": "none: arithmetic/identity audit of descriptive exploratory accounting only",
+  "failed_checks": [],
+  "label_defects": [],
+  "limitations": [
+    "Settlement rows, daily dispersion/threshold series and selected-window funding observations are persisted, so funding cash flow, the 80th-percentile threshold rule, the top-10% selection and the dispersion values are independently recomputable from the artifact.",
+    "Only entry/exit candle rows are persisted, not the full 1h series; series content is bound by a recorded SHA-256 digest over (time, open, close) that cannot be re-derived without refetching the raw venue data.",
+    "Contract identity is underlying-symbol-mapped only (candidate level); lifecycle, multiplier and settlement-currency equivalence remain unproven.",
+    "No executable-fill, order-book depth or borrow/leverage constraint evidence is persisted; costs remain a frozen bps assumption.",
+    "The window is ~97 days and settlement episodes overlap within the 24h hold, so the descriptive totals are not an independent-sample estimate and no performance metric is claimed."
+  ],
+  "manifest_sha256_match": true,
+  "passed_checks": 25,
+  "performance_metrics_computed": false,
+  "recomputed_at_utc": "2026-11-30T22:41:39.027436Z",
+  "schema_version": "1.0",
+  "target_artifact": "research_state/fvd053_anchor_run_okx_gateio_2026-11-30.json",
+  "target_experiment_id": "FVD-EXPLORATORY-006",
+  "target_observed_at_utc": "2026-11-30T22:41:33.312016Z",
+  "target_sha256": "3ebb56f72f380b08aa690c2eac2a48088fa4e7c92f2ac7bbee90913d6e22d5e0",
+  "tolerance_abs": 1e-06,
+  "verdict": "PASS"
+}
