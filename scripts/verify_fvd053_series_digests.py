@@ -85,6 +85,7 @@ def funding_settlement_checks(
     signals: list[dict],
     funding_by_venue: dict[tuple[str, str], list[dict]],
     retention_truncated: dict[tuple[str, str], bool] | None = None,
+    expected_intervals: dict[str, float] | None = None,
 ) -> dict:
     """Compare every recorded settlement cash-flow input against refetched funding rows.
 
@@ -98,15 +99,19 @@ def funding_settlement_checks(
     ``outside_retention`` (a documented vendor retention limit, not a failure) only
     when the fetch itself proves the venue truncated the series. Any other missing
     timestamp is a failure and is never silently skipped.
+
+    ``expected_intervals`` maps each venue to its documented funding interval in
+    hours; it defaults to the Hyperliquid 1h / OKX 8h pair and is overridden for
+    the OKX|Gate.io 8h/8h estimand without weakening the tolerance-0 comparison.
     """
     retention_truncated = retention_truncated or {}
+    expected_intervals = expected_intervals or {"Hyperliquid": 1.0, "OKX": 8.0}
     index = {key: _funding_index(rows) for key, rows in funding_by_venue.items()}
     windows: dict[tuple[str, str], tuple[int | None, int | None]] = {}
     for key, rows in funding_by_venue.items():
         times = [int(r["time"]) for r in rows if "time" in r]
         windows[key] = (min(times), max(times)) if times else (None, None)
 
-    expected_interval = {"Hyperliquid": 1.0, "OKX": 8.0}
     rows_out: list[dict] = []
     for signal_index, signal in enumerate(signals):
         underlying = signal.get("underlying")
@@ -121,7 +126,7 @@ def funding_settlement_checks(
             rate_8h = evidence.get("rate_8h")
 
             refetched_rate = (index.get((underlying, venue)) or {}).get(timestamp)
-            interval_expected = expected_interval.get(venue)
+            interval_expected = expected_intervals.get(venue)
             interval_ok = (
                 interval_expected is None
                 or (isinstance(interval, (int, float)) and float(interval) == interval_expected)
@@ -354,10 +359,16 @@ def dispersion_from_venues(
     signal_time: datetime,
     *,
     max_staleness_hours: float,
+    venues: tuple[str, ...] = ("Hyperliquid", "OKX"),
 ) -> tuple[float | None, dict[str, float]]:
-    """Population standard deviation of per-venue time-weighted means (>=2 venues)."""
+    """Population standard deviation of per-venue time-weighted means (>=2 venues).
+
+    ``venues`` names the two observation lists in order; it defaults to the
+    Hyperliquid/OKX pair and is set to ``("OKX", "Gate.io")`` for the exploratory
+    OKX|Gate.io ledger. The population-standard-deviation rule is unchanged.
+    """
     means: dict[str, float] = {}
-    for venue, observations in (("Hyperliquid", hl_observations), ("OKX", okx_observations)):
+    for venue, observations in zip(venues, (hl_observations, okx_observations)):
         mean = time_weighted_mean(
             observations, window_start, signal_time, max_staleness_hours=max_staleness_hours
         )
@@ -421,9 +432,15 @@ def _retention_limited(
     rows: list[dict],
     ws_ms: int,
     retention_truncated: dict[tuple[str, str], bool],
+    retention_venue: str = "OKX",
 ) -> bool:
-    """True only when a venue provably truncated history below the needed window start."""
-    if not retention_truncated.get((underlying, "OKX")):
+    """True only when a venue provably truncated history below the needed window start.
+
+    ``retention_venue`` selects which venue's rolling retention is checked; it is
+    ``"OKX"`` for both the Hyperliquid|OKX and OKX|Gate.io estimands because OKX
+    publishes the rolling ~3-month funding history that can predate the window.
+    """
+    if not retention_truncated.get((underlying, retention_venue)):
         return False
     okx_rows = rows if rows else []
     if not okx_rows:
@@ -435,18 +452,26 @@ def dispersion_threshold_checks(
     artifact: dict,
     funding_by_venue: dict[tuple[str, str], list[dict]],
     retention_truncated: dict[tuple[str, str], bool] | None = None,
+    venues: tuple[str, ...] = ("Hyperliquid", "OKX"),
+    venue_intervals: dict[str, float] | None = None,
+    retention_venue: str = "OKX",
 ) -> dict:
     """Recompute every daily cross-venue dispersion and prior-90-date 80th-percentile threshold.
 
-    Dispersion is recomputed from refetched 1h Hyperliquid + 8h OKX funding rows with
-    an independent time-weighted-mean/population-std implementation (tolerance 0).
-    The threshold rule is re-derived from the persisted daily dispersion series (the
-    artifact's own documented threshold inputs), including current-date exclusion and
-    the no-fallback minimum-observation rule. Rows whose OKX funding window predates
-    the current rolling retention are labelled ``outside_retention`` only when the
-    refetch itself proves truncation; every other gap is a hard failure.
+    Dispersion is recomputed from refetched funding rows with an independent
+    time-weighted-mean/population-std implementation (tolerance 0). ``venues`` and
+    ``venue_intervals`` select the two venues and their documented funding intervals
+    (default 1h Hyperliquid + 8h OKX; 8h OKX + 8h Gate.io for the exploratory
+    ledger). The threshold rule is re-derived from the persisted daily dispersion
+    series (the artifact's own documented threshold inputs), including current-date
+    exclusion and the no-fallback minimum-observation rule. Rows whose
+    ``retention_venue`` funding window predates the current rolling retention are
+    labelled ``outside_retention`` only when the refetch itself proves truncation;
+    every other gap is a hard failure.
     """
     retention_truncated = retention_truncated or {}
+    venue_intervals = venue_intervals or {"Hyperliquid": 1.0, "OKX": 8.0}
+    venue_a, venue_b = venues
     params = artifact.get("anchor_params") or {}
     lookback_hours = int(params.get("dispersion_lookback_hours", 24))
     percentile = float(params.get("entry_percentile", 80))
@@ -473,17 +498,18 @@ def dispersion_threshold_checks(
         for underlying in underlyings:
             recorded = (entry.get("underlyings") or {}).get(underlying) or {}
             recorded_value = recorded.get("dispersion")
-            hl_rows = funding_by_venue.get((underlying, "Hyperliquid")) or []
-            okx_rows = funding_by_venue.get((underlying, "OKX")) or []
-            hl_window = _normalized_observations(hl_rows, 1.0, ws_ms, st_ms)
-            okx_window = _normalized_observations(okx_rows, 8.0, ws_ms, st_ms)
+            rows_a = funding_by_venue.get((underlying, venue_a)) or []
+            rows_b = funding_by_venue.get((underlying, venue_b)) or []
+            window_a = _normalized_observations(rows_a, venue_intervals.get(venue_a, 8.0), ws_ms, st_ms)
+            window_b = _normalized_observations(rows_b, venue_intervals.get(venue_b, 8.0), ws_ms, st_ms)
             recomputed = None
             means: dict[str, float] = {}
-            if hl_window and okx_window:
-                hl_ext = _normalized_observations(hl_rows, 1.0, ext_ms, st_ms)
-                okx_ext = _normalized_observations(okx_rows, 8.0, ext_ms, st_ms)
+            if window_a and window_b:
+                ext_a = _normalized_observations(rows_a, venue_intervals.get(venue_a, 8.0), ext_ms, st_ms)
+                ext_b = _normalized_observations(rows_b, venue_intervals.get(venue_b, 8.0), ext_ms, st_ms)
                 recomputed, means = dispersion_from_venues(
-                    hl_ext, okx_ext, ws, signal_time, max_staleness_hours=staleness_hours
+                    ext_a, ext_b, ws, signal_time,
+                    max_staleness_hours=staleness_hours, venues=venues,
                 )
             row = {
                 "date_utc": day_str,
@@ -499,7 +525,8 @@ def dispersion_threshold_checks(
             elif recorded_value is not None and recomputed is not None:
                 row["status"] = "matched" if float(recorded_value) == recomputed else "mismatch"
             elif recorded_value is not None and recomputed is None and _retention_limited(
-                underlying, okx_rows, ws_ms, retention_truncated
+                underlying, funding_by_venue.get((underlying, retention_venue)) or [],
+                ws_ms, retention_truncated, retention_venue
             ):
                 row["status"] = "outside_retention"
             else:
@@ -608,6 +635,8 @@ def selection_observation_checks(
     artifact: dict,
     funding_by_venue: dict[tuple[str, str], list[dict]],
     retention_truncated: dict[tuple[str, str], bool] | None = None,
+    venues: tuple[str, ...] = ("Hyperliquid", "OKX"),
+    venue_intervals: dict[str, float] | None = None,
 ) -> dict:
     """Verify each selected signal window's recorded funding observations and dispersion.
 
@@ -615,9 +644,13 @@ def selection_observation_checks(
     observation must exist in the refetched venue funding series with an identical
     original rate (tolerance 0) and reproducible 8h normalization; the window
     dispersion must reproduce exactly from those observations and equal the
-    artifact's ``dispersion_evidence`` value for the same date.
+    artifact's ``dispersion_evidence`` value for the same date. ``venues`` and
+    ``venue_intervals`` select the two venues and their documented funding intervals
+    (default 1h Hyperliquid + 8h OKX; 8h OKX + 8h Gate.io for the exploratory
+    ledger); the tolerance-0 comparison is unchanged.
     """
     retention_truncated = retention_truncated or {}
+    venue_intervals = venue_intervals or {"Hyperliquid": 1.0, "OKX": 8.0}
     params = artifact.get("anchor_params") or {}
     lookback_hours = int(params.get("dispersion_lookback_hours", 24))
     staleness_hours = float(lookback_hours)
@@ -638,9 +671,9 @@ def selection_observation_checks(
         signal_time = _as_datetime(entry["signal_time_utc"])
         window_start = _as_datetime(entry["window_start_utc"])
         for underlying, payload in sorted((entry.get("underlyings") or {}).items()):
-            for venue in ("Hyperliquid", "OKX"):
+            for venue in venues:
                 observations = (payload.get("observations") or {}).get(venue) or []
-                interval_expected = 1.0 if venue == "Hyperliquid" else 8.0
+                interval_expected = venue_intervals.get(venue)
                 for observation in observations:
                     timestamp = observation.get("timestamp")
                     original_rate = observation.get("original_rate")
@@ -680,7 +713,7 @@ def selection_observation_checks(
                     rows_out.append(row)
 
             means: dict[str, float] = {}
-            for venue in ("Hyperliquid", "OKX"):
+            for venue in venues:
                 means[venue] = time_weighted_mean(
                     (payload.get("observations") or {}).get(venue) or [],
                     window_start,
