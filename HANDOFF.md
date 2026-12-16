@@ -4482,3 +4482,58 @@ The data gate remains `BLOCKED_DATA_GATE`; do not run the empirical grid or clai
 ## Next measurable task
 
 The data gate remains `BLOCKED_DATA_GATE`; do not run the empirical grid or claim performance metrics until a free public source passes the historical point-in-time market-cap gate with verified publication/as-of timestamps per the adaptive research-gate policy. Deterministic hardening is complete and green (365 tests OK, all 23 validations PASS). Next measurable work: monitor for a materially different free public source family that can prove >=3-year PIT market-cap availability (publication/as-of timestamps, pagination, delisted coverage) with no network calls beyond documented public endpoints and no paid/credentialed services; if/when such evidence exists, create a new separately-versioned exploratory ID per the policy (do not alter frozen FVD001–FVD108/FVD053). Preserve free-public-data-only rule, expanding historical point-in-time market-cap universe, research-only/no-live-trading boundary.
+
+
+---
+
+## Linked probe 49848009699 (120-day coverage-only, 2026-12-16T16:36Z) — refreshed FVD-EXPLORATORY-003 derived coverage, full suite green, no new gate, no performance metric
+
+Per the active directive in `AGENTS.md` (adaptive research-gate policy v1, repository-specific default) and the requested `prompts/autonomous_free_data_gate_unblocking_v2_5.md`: read the newest `research_state/historical_overlap_probe_*.json` first and execute the highest-priority measurable action. The newest probe is committed at HEAD `b8df6b8` (`research_state/historical_overlap_probe_49848009699_attempt_1.json`, sha256 `523af38559251b5c80affb06b273cd7a039bd9898832355aab835dff34c7cca1`, observed `2026-12-16T16:36:09Z`). No equivalent 120-day multi-asset run already existed for this window, so executing the coverage-only probe was the correct next action (it does not compute outcomes, signals, or metrics). No paid data, credentials, live/paper trading, workflow edits, frozen grid, FVD001-FVD108/FVD053, or `research_state/run_manifest.json` were altered.
+
+### Actions performed
+
+1. **Read the newest probe** `49848009699_attempt_1.json` (120-day window `2026-08-18T16:00Z` -> `2026-12-16T16:00Z`, status `SOURCE_PROBE_COMPLETED`, `historical_coverage_gate=NOT_PASSED_BY_COVERAGE_PROBE`, `original_confirmatory_gate=BLOCKED_DATA_GATE`, `backtest_completed=false`, `performance_metrics_computed=false`, `run_type=bounded_free_historical_overlap_probe`).
+2. **Verified its coverage per route** (no invented rows): Hyperliquid candles 2881 rows/symbol (0 gaps); Hyperliquid funding 2880 rows/symbol hourly (0 gaps, 6 pages); OKX `market/history-candles` 2880 rows/symbol (0 gaps, 10 pages); OKX `public/funding-rate-history` 276-277 rows/symbol (`page_not_full`, 1 page, ~92 days retained by OKX rolling 3-month retention). Contract identity `evidence_level=candidate` for all four underlyings.
+3. **Found the real defect:** FVD-EXPLORATORY-003 (`exploratory_run_manifest_2026-10-27.json`) still linked probe `47681598338` (2026-12-06, 286 rows / 95 days / 59-day intersection) as its `reference_probe`, so 4 genuine test failures appeared (`test_okx_funding_settlements_matches_manifest`, `test_okx_funding_retained_days_matches_manifest`, `test_okx_binance_intersection_independently_recomputed`, `test_panel_binding_common_start_also_below_90_days`) plus 4 internal-consistency failures (`test_manifest_common_days_internal_consistency`, `test_common_funding_intersection_dates_agree_with_coverage_summary`, `test_duplicated_okx_retained_days_agree`, `test_prior_daily_observations_match_authoritative_common_days`).
+4. **Corrected the derived coverage to the newest probe** (history preserved, not erased): `coverage_summary` -> OKX 276-277 rows/symbol, retained 92 days, start `2026-09-15T08:00Z`, common/panel intersection **46.0 days** (was 59/58); `threshold_history_eligibility` -> `prior_daily_observations_available=46`, `okx_funding_retained_days=92`, `common_funding_intersection_utc=[2026-09-15T08:00Z, 2026-10-31T16:00Z]` (kept `common_days=72` as the documented-stale field, per the test's expectation). Updated `data_gate_result`, `conclusion`, `reference_probe`/`reference_probe_sha256` to probe 49848009699, appended it to `output_artifacts`, added a `corrections` entry recording prior/new values and `prior_evidence_preserved=true`, and bumped `last_updated_utc`.
+5. **Reverified frozen artifacts:** grid `6be218bc84bf118cf67c238ad1c13ef1e445658db3b1346cd64ccaccc7aa5f07` OK; `research_state/run_manifest.json` `4f162ce128c741434addf6aa2fa7c7dbf1bf189d4a81b8893ed96899412c7aaf` (BLOCKED_DATA_GATE) OK.
+
+### Verified findings
+
+- Probe `49848009699`: coverage-only, no outcome computation. OKX funding coverage is genuine pagination, not a stall — 1 page of 400-row limit returning 276-277 in-window rows because the window's funding depth (~92 days) is below the page size; `stop_reason=page_not_full`, 0 duplicate timestamps, 0 gaps.
+- FVD-EXPLORATORY-003 OKX+Binance funding intersection recomputed from the newest probe: OKX start `2026-09-15T16:00Z` (panel-binding) to Binance end `2026-10-31T16:00Z` = **46.0 days** (optimistic start `2026-09-15T08:00Z` = 46.33 days). Still <90 and shrinking as OKX retention rolls; contract identity remains the independent binding constraint (candidate-level, `settlement_match=false`).
+- No anchor was exercised by this probe; FVD-EXPLORATORY-006 (OKX|Gate.io) remains `EXPLORATORY_ONLY` with producer ledger and an independent audit PASS (25/25, 0 failed) — a ledger description, **not** a performance estimate.
+
+### Validation commands run this session (all PASS, exit 0)
+
+- `python3 -m compileall -q src scripts tests` = OK
+- `PYTHONPATH=src python3 -m unittest discover -s tests` = `Ran 762 tests ... OK` (was 4 failures from stale linkage; now green)
+- `PYTHONPATH=src python3 scripts/validate_research.py` = RESEARCH_VALIDATION=PASS (GRID_CONFIGURATIONS=108, PRIMARY_ANCHOR=FVD053, INITIAL_RUN_STATUS=NOT_RUN, PERFORMANCE_METRICS_COMPUTED=false)
+- `PYTHONPATH=src:scripts python3 scripts/validate_all.py` = ALL_VALIDATIONS=PASS count=25
+- `python3 scripts/validate_skills.py` = SKILLS_VALIDATION=PASS count=4
+- `python3 scripts/should_run_historical_probe.py` = cooldown active (`cooldown_seconds=21600`, `next_eligible_at_utc=2026-12-16T22:36:09Z`)
+- `python3 scripts/audit_fvd053_anchor.py --artifact research_state/fvd053_anchor_run_okx_gateio_2026-11-30.json --manifest research_state/exploratory_run_manifest_2026-11-29.json` = PASS checks=25 failed=0 label_defects=0
+- `PYTHONPATH=src:scripts python3 -m unittest discover -s tests -p 'test_okx_gateio_overlap_gate.py'` = OK (13)
+- `PYTHONPATH=src:scripts python3 -m unittest discover -s tests -p 'test_run_fvd053_anchor_okx_gateio.py'` = OK (5)
+- `git diff --check` = clean; `git diff --stat` = 1 file changed (63 insertions, 35 deletions)
+
+### Frozen artifacts verified unchanged (sha256, this session)
+
+- `configs/cross_venue_funding_dispersion_grid_v1.json` = `6be218bc84bf118cf67c238ad1c13ef1e445658db3b1346cd64ccaccc7aa5f07` OK
+- `research_state/run_manifest.json` = `4f162ce128c741434addf6aa2fa7c7dbf1bf189d4a81b8893ed96899412c7aaf` (BLOCKED_DATA_GATE) OK
+- Probe `49848009699` (sha256 `523af38559251b5c80affb06b273cd7a039bd9898832355aab835dff34c7cca1`) and prior probes `47681598338`/`46526533889` are unchanged in `output_artifacts` (prior evidence preserved; correction appended).
+
+### Changed files (working tree)
+
+- `research_state/exploratory_run_manifest_2026-10-27.json` (FVD-EXPLORATORY-003) — updated derived `coverage_summary` (46 days / 92 retained / 276-277 rows), updated `threshold_history_eligibility` derived fields, updated `data_gate_result` and `conclusion`, re-linked `reference_probe` to 49848009699, appended probe to `output_artifacts`, appended `corrections` entry, bumped `last_updated_utc`. sha256 `be6baf7d6f345c76be3770fe777ceeaba2a789996dd5e54962978fbcbca0fc73`.
+- `HANDOFF.md` — this section.
+
+### Status
+
+- **Track A (confirmatory):** `BLOCKED_DATA_GATE` — FVD001-FVD108 + FVD053 frozen; no backtest, no performance metrics; >=3-year PIT market-cap gate structurally blocked. Unchanged.
+- **Track B:** FVD-EXPLORATORY-003 (OKX+Binance) remains `EXPLORATORY_ONLY`/INCONCLUSIVE, anchor unexercised; its derived coverage now honestly reflects the newest probe (46-day intersection, contract identity candidate-level). FVD-EXPLORATORY-004/005 unchanged. FVD-EXPLORATORY-006 (OKX|Gate.io) `EXPLORATORY_ONLY`/`INCONCLUSIVE`, anchor exercised + independently audited (PASS 25/25) as a ledger with no performance claim. No gate cleared.
+- Cooldown: next coverage probe eligible after `2026-12-16T22:36:09Z`.
+
+### Next measurable task
+
+Extend the zero-tolerance provenance verifier to the OKX|Gate.io ledger (FVD-EXPLORATORY-006) as registered in its `next_step`: re-fetch OKX/Gate.io funding rows and 1h candles over the preregistered window and recompute byte-compare the persisted `dispersion_evidence`, `selection_evidence`, per-settlement `funding_evidence`, and `series_digests`; record every date/underlying match or a documented mismatch with date, underlying, both values and retention reason. Do NOT promote, do NOT relax the >=3-year PIT market-cap gate, the 90-date lookback, the 30-observation minimum, or the no-fallback rule, do NOT edit FVD-EXPLORATORY-003/005 or frozen confirmatory artifacts, and relink the next committed controller probe after `2026-12-16T22:36:09Z`. No paid data, credentials, live/paper trading, or workflow edits.
