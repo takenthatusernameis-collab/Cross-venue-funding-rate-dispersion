@@ -117,6 +117,15 @@ def funding_settlement_checks(
         for key in funding_by_venue
         for _, venue in [key]
     }
+    # The tolerance applies only to venues that document settlement-time jitter
+    # (Gate.io, 4 s). A venue that publishes exact slot times (OKX) must be looked
+    # up with tolerance 0, so a refetch that loses or shifts an OKX settlement can
+    # never be matched to a neighbouring slot.
+    exact_tolerance_venues = frozenset(venue for (_, venue) in funding_by_venue if venue != "Gate.io")
+    if exact_tolerance_venues:
+        for key in funding_by_venue:
+            if key[1] in exact_tolerance_venues:
+                tolerance_ms[key] = 0
     windows: dict[tuple[str, str], tuple[int | None, int | None]] = {}
     for key, rows in funding_by_venue.items():
         times = [int(r["time"]) for r in rows if "time" in r]

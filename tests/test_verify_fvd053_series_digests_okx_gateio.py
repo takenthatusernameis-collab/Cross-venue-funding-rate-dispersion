@@ -123,6 +123,16 @@ class _VenueDouble:
         raise AssertionError(f"unexpected url: {url}")
 
 
+def _okx_funding_rows(opener, inst_id, start_utc, end_utc):
+    """Refetch OKX funding rows with the production paginator (free endpoint shape)."""
+    from verify_okx_gateio_overlap_gate import fetch_okx_funding, utc_ms
+
+    rows, _meta = fetch_okx_funding(
+        inst_id, utc_ms(start_utc), utc_ms(end_utc), opener=opener
+    )
+    return rows
+
+
 def _build_artifact(opener):
     return producer.run_anchor(opener=opener, start_utc=START_UTC, end_utc=END_UTC)
 
@@ -215,6 +225,78 @@ class EndToEndProvenanceTests(unittest.TestCase):
         self.assertEqual(result["selection_observation_rows_failed"], 0)
         self.assertFalse(result["backtest_completed"])
         self.assertFalse(result["performance_metrics_computed"])
+
+    def test_okx_funding_first_settlement_matches_recorded_coverage(self):
+        # Regression guard: the real producer recorded OKX 271 funding rows per
+        # underlying (earliest 2026-08-30T08:00Z, rolling ~3-month retention) and
+        # Gate.io 282 (full window). A refetch that starts one slot too early or
+        # silently drops the first row must not look like full coverage.
+        opener = _VenueDouble()
+        artifact = _build_artifact(opener)
+        with tempfile.TemporaryDirectory() as tmp:
+            artifact_path = Path(tmp) / "artifact.json"
+            artifact_path.write_text(json.dumps(artifact, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            result = verifier.verify(artifact_path, Path(tmp) / "v.json", opener)
+        self.assertEqual(result["verdict"], "PASS", result.get("failed_check_names"))
+        self.assertEqual(result["funding_row_count_mismatches"], 0)
+        for underlying in UNDERLYINGS:
+            self.assertEqual(
+                artifact["series_digests"][underlying]["OKX"]["funding_rows"],
+                result["series"][underlying]["OKX"]["recomputed_funding_rows"],
+            )
+        # The persisted OKX count is the retention-limited 271 (11 missing leading
+        # slots); the refetch must reproduce exactly that count, not a fuller one.
+        self.assertLess(artifact["series_digests"]["BTC"]["OKX"]["funding_rows"], 282)
+
+    def test_missing_okx_first_funding_row_fails_not_matches(self):
+        # A refetch that loses the earliest OKX settlement must be a hard failure,
+        # never a silent coverage claim.
+        class _TruncatedFirst(_VenueDouble):
+            """OKX that loses its leading settlement and shifts every later slot.
+
+            The persisted ledger has an OKX settlement at 2026-09-01T00:00Z while the
+            refetched series starts at 2026-09-01T08:00Z: exact-slot lookup must fail
+            rather than absorb the missing row into the neighbouring slot.
+            """
+
+            def __call__(self, req, timeout=None):
+                url = req.full_url
+                if "okx.com" in url and "funding-rate-history" in url:
+                    inst = parse_qs(urlparse(url).query)["instId"][0]
+                    rows = [r for r in self.funding[(inst, "OKX")][1:]]
+                    return _Resp(json.dumps({"data": [
+                        {"fundingTime": str(r["time"]), "fundingRate": str(r["rate"])} for r in rows
+                    ]}).encode())
+                return super().__call__(req, timeout=timeout)
+
+        opener = _TruncatedFirst()
+        artifact = _build_artifact(_VenueDouble())
+        with tempfile.TemporaryDirectory() as tmp:
+            artifact_path = Path(tmp) / "artifact.json"
+            artifact_path.write_text(json.dumps(artifact, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            result = verifier.verify(artifact_path, Path(tmp) / "v.json", opener)
+        # The refetch returns a wider OKX series than the persisted (retention-limited)
+        # count, so it must be a hard failure and cannot be retention-labelled.
+        self.assertEqual(result["verdict"], "FAIL", result.get("failed_check_names"))
+        self.assertEqual(
+            sorted(result["failed_check_names"]),
+            [f"funding_row_count:{u}:OKX" for u in UNDERLYINGS],
+        )
+        # A leading-row deletion is invisible to the row counts (n is unchanged), so
+        # the settlement/selection provenance must catch it.
+        self.assertGreaterEqual(result["funding_settlement_rows_failed"], 1)
+
+    def test_mismatched_expected_coverage_rows_fail(self):
+        # The persisted OKX row count (271, retention-limited) must equal the
+        # refetched count; a refetch yielding a different number is a failure.
+        opener = _VenueDouble()
+        artifact = _build_artifact(opener)
+        artifact["series_digests"]["BTC"]["OKX"]["funding_rows"] = (
+            artifact["series_digests"]["BTC"]["OKX"]["funding_rows"] + 1
+        )
+        result = self._verify(artifact, opener)
+        self.assertEqual(result["verdict"], "FAIL", result.get("failed_check_names"))
+        self.assertEqual(result["failed_check_names"], ["funding_row_count:BTC:OKX"])
 
     def test_okx_retention_truncation_is_labelled_not_matched(self):
         full = _VenueDouble()

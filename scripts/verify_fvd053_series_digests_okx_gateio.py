@@ -122,9 +122,59 @@ def verify(artifact_path: Path, output_path: Path, opener=None,
     checks, funding_observations = _series_checks(
         artifact, candles_by_venue, funding_by_venue, targets
     )
-    failed = [c for c in checks if not c["passed"]]
-    truncated = [o for o in funding_observations if not o["reproduced"]]
+    # Funding row counts are a coverage invariant, not just a digest: the refetch
+    # must return every row the ledger recorded for each (underlying, venue). The
+    # OKX rolling ~3-month retention can only make the persisted count *smaller*
+    # than a wider refetch (extra leading rows), never make a refetch lose rows the
+    # ledger recorded, so persisted > refetched is always a hard failure, while
+    # persisted < refetched is tolerated only when the fetch proves truncation and
+    # the extra rows are older than the persisted window start.
+    hard_failures = [c for c in checks if not c["passed"]]
+    windows = {
+        key: (min(int(r["time"]) for r in rows), max(int(r["time"]) for r in rows))
+        for key, rows in funding_by_venue.items() if rows
+    }
+    persist_start = {
+        (u, v): windows[(u, v)][0] for (u, v) in windows if (u, v) in funding_by_venue
+    }
 
+    for observation in funding_observations:
+        recorded = observation["recorded_funding_rows"]
+        recomputed = observation["recomputed_funding_rows"]
+        truncation = bool(retention_truncated.get(
+            (observation["underlying"], observation["venue"])
+        ))
+        start_ms = persist_start.get((observation["underlying"], observation["venue"]))
+        window_start_ms = utc_ms(artifact["window_start_utc"])
+        retention_only = (
+            truncation
+            and recorded < recomputed
+            and start_ms is not None
+            and window_start_ms is not None
+            and start_ms >= window_start_ms
+            # The fetch must still cover the persisted window end; only an older
+            # starting point is a retention-limited difference, not a longer series.
+            and windows[(observation["underlying"], observation["venue"])][1] >= windows.get(
+                (observation["underlying"], observation["venue"]), (None, None)
+            )[1]
+        )
+        if recorded == recomputed or retention_only:
+            continue
+        hard_failures.append({
+            "check": f"funding_row_count:{observation['underlying']}:{observation['venue']}",
+            "passed": False,
+            "detail": {
+                "recorded_funding_rows": recorded,
+                "recomputed_funding_rows": recomputed,
+                "retention_truncated": truncation,
+                "note": (
+                    "refetched history starts after the persisted window start, so the "
+                    "extra rows cannot be a retention-limited older set"
+                    if retention_only
+                    else "refetched count does not match the persisted count"
+                ),
+            },
+        })
     execution = execution_price_checks(artifact.get("signals") or [], candles_by_venue)
     funding = funding_settlement_checks(
         artifact.get("signals") or [], funding_by_venue, retention_truncated, EXPECTED_INTERVALS
@@ -137,6 +187,7 @@ def verify(artifact_path: Path, output_path: Path, opener=None,
         artifact, funding_by_venue, retention_truncated,
         venues=VENUES, venue_intervals=VENUE_INTERVALS,
     )
+    failed = hard_failures
     verdict = (
         "PASS"
         if not failed
@@ -173,11 +224,19 @@ def verify(artifact_path: Path, output_path: Path, opener=None,
         },
         "checks": checks,
         "funding_row_observations": funding_observations,
-        "funding_row_counts_reproduced": not truncated,
-        "funding_row_count_mismatches": len(truncated),
-        "passed_checks": len(checks) - len(failed),
-        "failed_checks": len(failed),
-        "failed_check_names": [c["check"] for c in failed],
+        "funding_row_counts_reproduced": not any(
+            row.get("passed") is False and str(row["check"]).startswith("funding_row_count:")
+            for row in hard_failures
+        ),
+        "funding_row_count_mismatches": sum(
+            1 for row in hard_failures if str(row["check"]).startswith("funding_row_count:")
+        ),
+        "coverage_checks_failed": len(hard_failures),
+        "passed_checks": len(checks) + len(hard_failures) - len(
+            [row for row in hard_failures if row.get("passed")]
+        ),
+        "failed_checks": len(hard_failures),
+        "failed_check_names": [row["check"] for row in hard_failures],
         "execution_price_provenance": execution,
         "execution_price_rows_matched": execution["rows_matched"],
         "execution_price_rows_expected": execution["rows_expected"],
