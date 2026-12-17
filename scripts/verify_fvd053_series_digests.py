@@ -29,6 +29,11 @@ from run_fvd053_anchor import (  # noqa: E402  (data retrieval only, not digesti
     fetch_okx_funding,
     utc_ms,
 )
+from verify_okx_gateio_overlap_gate import (  # noqa: E402  (verified free-source fetchers)
+    GATE_FUNDING_JITTER_TOLERANCE_SECONDS,
+    fetch_gate_candles,
+    fetch_gate_funding,
+)
 
 
 def canonical_digest(rows: list[dict]) -> dict:
@@ -106,11 +111,30 @@ def funding_settlement_checks(
     """
     retention_truncated = retention_truncated or {}
     expected_intervals = expected_intervals or {"Hyperliquid": 1.0, "OKX": 8.0}
-    index = {key: _funding_index(rows) for key, rows in funding_by_venue.items()}
+    ordered_index = {key: sorted(rows, key=lambda row: int(row["time"])) for key, rows in funding_by_venue.items()}
+    tolerance_ms = {
+        key: (GATE_FUNDING_JITTER_TOLERANCE_SECONDS * 1000 if venue == "Gate.io" else 0)
+        for key in funding_by_venue
+        for _, venue in [key]
+    }
     windows: dict[tuple[str, str], tuple[int | None, int | None]] = {}
     for key, rows in funding_by_venue.items():
         times = [int(r["time"]) for r in rows if "time" in r]
         windows[key] = (min(times), max(times)) if times else (None, None)
+
+    def _lookup(underlying: str, venue: str, timestamp_utc: str) -> float | None:
+        """Refetch lookup with the venue's documented jitter tolerance."""
+        wanted = _to_ms(timestamp_utc)
+        if wanted is None:
+            return None
+        ordered = ordered_index.get((underlying, venue))
+        if not ordered:
+            return None
+        tolerance = tolerance_ms.get((underlying, venue), 0)
+        for row in ordered:
+            if abs(int(row["time"]) - wanted) <= tolerance:
+                return float(row["rate"])
+        return None
 
     rows_out: list[dict] = []
     for signal_index, signal in enumerate(signals):
@@ -125,7 +149,7 @@ def funding_settlement_checks(
             cash_flow = evidence.get("cash_flow")
             rate_8h = evidence.get("rate_8h")
 
-            refetched_rate = (index.get((underlying, venue)) or {}).get(timestamp)
+            refetched_rate = _lookup(underlying, venue, timestamp)
             interval_expected = expected_intervals.get(venue)
             interval_ok = (
                 interval_expected is None
@@ -756,34 +780,74 @@ def selection_observation_checks(
     }
 
 
-def verify(artifact_path: Path, output_path: Path, underlyings: list[str] | None = None) -> dict:
+def _venue_fetcher(venue: str):
+    """Return the (candles, funding, meta) fetcher pair for a verified venue."""
+    if venue == "Hyperliquid":
+        return fetch_hl_candles, fetch_hl_funding
+    if venue == "OKX":
+        return fetch_okx_candles, fetch_okx_funding
+    if venue == "Gate.io":
+        return fetch_gate_candles, fetch_gate_funding
+    raise ValueError(f"no verified fetcher for venue {venue!r}")
+
+
+def verify(
+    artifact_path: Path,
+    output_path: Path,
+    underlyings: list[str] | None = None,
+    venues: tuple[str, ...] | None = None,
+    venue_intervals: dict[str, float] | None = None,
+    retention_venue: str | None = None,
+) -> dict:
+    """Verify a frozen anchor ledger against refetched free public series.
+
+    ``venues`` selects the venue pair (default Hyperliquid + OKX, the original
+    frozen fixture) and ``venue_intervals`` records each venue's documented
+    funding interval (default 1h Hyperliquid + 8h OKX). The exploratory
+    OKX|Gate.io ledger passes ``venues=("OKX", "Gate.io")`` and
+    ``venue_intervals={"OKX": 8.0, "Gate.io": 8.0}`` without weakening the
+    tolerance-0 comparison.
+    """
     artifact = json.loads(artifact_path.read_text(encoding="utf-8"))
     recorded = artifact.get("series_digests") or {}
     start_ms = utc_ms(artifact["window_start_utc"])
     end_ms = utc_ms(artifact["fetch_end_utc"])
     targets = underlyings or list(recorded)
+    venues = venues or ("Hyperliquid", "OKX")
+    venue_intervals = dict(venue_intervals or {"Hyperliquid": 1.0, "OKX": 8.0})
+    if retention_venue is None:
+        retention_venue = "OKX" if "OKX" in venues else venues[0]
 
     series: dict[str, dict] = {}
     candles_by_venue: dict[tuple[str, str], list[dict]] = {}
     funding_by_venue: dict[tuple[str, str], list[dict]] = {}
     retention_truncated: dict[tuple[str, str], bool] = {}
     for u in targets:
-        hl_candles, hl_meta = fetch_hl_candles(u, start_ms, end_ms)
-        hl_funding, hl_funding_meta = fetch_hl_funding(u, start_ms, end_ms)
-        okx_candles, okx_meta = fetch_okx_candles(OKX_INST_ID[u], start_ms, end_ms)
-        okx_funding, okx_funding_meta = fetch_okx_funding(OKX_INST_ID[u], start_ms, end_ms)
-        candles_by_venue[(u, "Hyperliquid")] = hl_candles
-        candles_by_venue[(u, "OKX")] = okx_candles
-        funding_by_venue[(u, "Hyperliquid")] = hl_funding
-        funding_by_venue[(u, "OKX")] = okx_funding
-        retention_truncated[(u, "Hyperliquid")] = False
-        retention_truncated[(u, "OKX")] = okx_funding_meta.get("stop_reason") == "page_not_full"
+        fetched: dict[str, tuple[list[dict], list[dict], dict, dict]] = {}
+        for venue in venues:
+            candles_fn, funding_fn = _venue_fetcher(venue)
+            if venue == "OKX":
+                inst_id = (OKX_INST_ID or {}).get(u)
+                candles, meta = candles_fn(inst_id, start_ms, end_ms)
+                funding, funding_meta = funding_fn(inst_id, start_ms, end_ms)
+            else:
+                candles, meta = candles_fn(u, start_ms, end_ms)
+                funding, funding_meta = funding_fn(u, start_ms, end_ms)
+            if venue == "Gate.io":
+                # Gate.io returns newest-first; the canonical digest and all
+                # index-based lookups require an ascending time order, so apply
+                # the documented order normalisation before storing the rows.
+                funding = sorted(funding, key=lambda row: int(row["time"]))
+                candles = sorted(candles, key=lambda row: int(row["time"]))
+                meta["row_order_normalised"] = "newest_first_to_ascending"
+                funding_meta["row_order_normalised"] = "newest_first_to_ascending"
+            fetched[venue] = (candles, funding, meta, funding_meta)
+            candles_by_venue[(u, venue)] = candles
+            funding_by_venue[(u, venue)] = funding
+            retention_truncated[(u, venue)] = bool(funding_meta.get("stop_reason") == "page_not_full")
 
         per_venue = {}
-        for venue, candles, funding, cmeta, fmeta in (
-            ("Hyperliquid", hl_candles, hl_funding, hl_meta, hl_funding_meta),
-            ("OKX", okx_candles, okx_funding, okx_meta, okx_funding_meta),
-        ):
+        for venue, (candles, funding, cmeta, fmeta) in fetched.items():
             recomputed = canonical_digest(candles)
             reference = (recorded.get(u) or {}).get(venue) or {}
             ref_candles = reference.get("candles") or {}
@@ -833,8 +897,21 @@ def verify(artifact_path: Path, output_path: Path, underlyings: list[str] | None
     funding = funding_settlement_checks(
         artifact.get("signals") or [], funding_by_venue, retention_truncated
     )
-    dispersion = dispersion_threshold_checks(artifact, funding_by_venue, retention_truncated)
-    selection = selection_observation_checks(artifact, funding_by_venue, retention_truncated)
+    dispersion = dispersion_threshold_checks(
+        artifact,
+        funding_by_venue,
+        retention_truncated,
+        venues=venues,
+        venue_intervals=venue_intervals,
+        retention_venue=retention_venue,
+    )
+    selection = selection_observation_checks(
+        artifact,
+        funding_by_venue,
+        retention_truncated,
+        venues=venues,
+        venue_intervals=venue_intervals,
+    )
     verdict = (
         "PASS"
         if not failed
@@ -893,6 +970,9 @@ def verify(artifact_path: Path, output_path: Path, underlyings: list[str] | None
         "backtest_completed": False,
         "performance_metrics_computed": False,
         "confirmatory_status_preserved": artifact.get("confirmatory_status_preserved"),
+        "venue_pair": list(venues),
+        "venue_funding_interval_hours": dict(venue_intervals),
+        "retention_venue": retention_venue,
         "economic_claim": False,
         "limitations": [
             "Coverage/provenance verification only: no signal, outcome, or performance metric is computed.",
@@ -935,15 +1015,47 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--artifact", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--underlyings", nargs="*", default=None)
+    parser.add_argument(
+        "--venues",
+        nargs=2,
+        default=None,
+        metavar=("LONG_VENUE", "SHORT_VENUE"),
+        help="venue pair to refetch (default Hyperliquid OKX)",
+    )
+    parser.add_argument(
+        "--venue-intervals",
+        default=None,
+        help=(
+            "JSON object mapping venue to documented funding interval in hours, "
+            'e.g. \'{"OKX": 8, "Gate.io": 8}\''
+        ),
+    )
+    parser.add_argument(
+        "--retention-venue",
+        default=None,
+        help="venue whose truncated funding history should be labelled outside_retention",
+    )
     args = parser.parse_args(argv)
 
-    result = verify(Path(args.artifact), Path(args.output), args.underlyings)
+    parsed_venues = tuple(args.venues) if args.venues else None
+    parsed_intervals = (
+        json.loads(args.venue_intervals) if args.venue_intervals else None
+    )
+    result = verify(
+        Path(args.artifact),
+        Path(args.output),
+        args.underlyings,
+        parsed_venues,
+        parsed_intervals,
+        args.retention_venue,
+    )
     Path(args.output).write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     execution = result["execution_price_provenance"]
     funding = result["funding_settlement_provenance"]
     dispersion = result["dispersion_threshold_provenance"]
     selection = result["selection_observation_provenance"]
     print(f"SERIES_DIGEST_VERIFICATION={result['verdict']} "
+          f"venues={result['venue_pair']} "
           f"candle_checks={len(result['checks'])} failed={result['failed_checks']} "
           f"funding_row_mismatches={result['funding_row_count_mismatches']} "
           f"execution_price_rows={execution['rows_matched']}/{execution['rows_expected']} "
