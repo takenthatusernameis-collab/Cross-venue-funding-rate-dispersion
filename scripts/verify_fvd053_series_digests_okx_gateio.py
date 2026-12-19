@@ -137,6 +137,13 @@ def verify(artifact_path: Path, output_path: Path, opener=None,
     persist_start = {
         (u, v): windows[(u, v)][0] for (u, v) in windows if (u, v) in funding_by_venue
     }
+    # The producer may start a venue series at a documented lead before the
+    # artifact window start (Gate.io settlement jitter is seconds, not hours), so
+    # a wider refetch is retention-limited when its extra rows are only a small
+    # documented lead older than the window start.
+    retention_grace_ms = GATE_FUNDING_JITTER_TOLERANCE_SECONDS * 1000 + 2 * int(
+        FUNDING_INTERVAL_HOURS * 3_600_000
+    )
 
     for observation in funding_observations:
         recorded = observation["recorded_funding_rows"]
@@ -151,7 +158,7 @@ def verify(artifact_path: Path, output_path: Path, opener=None,
             and recorded < recomputed
             and start_ms is not None
             and window_start_ms is not None
-            and start_ms >= window_start_ms
+            and start_ms >= window_start_ms - retention_grace_ms
             # The fetch must still cover the persisted window end; only an older
             # starting point is a retention-limited difference, not a longer series.
             and windows[(observation["underlying"], observation["venue"])][1] >= windows.get(

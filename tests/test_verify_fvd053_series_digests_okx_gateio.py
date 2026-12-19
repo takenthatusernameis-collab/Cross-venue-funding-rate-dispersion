@@ -59,12 +59,19 @@ class _Resp:
 
 
 class _VenueDouble:
-    """Deterministic OKX/Gate.io responses with optional OKX retention truncation."""
+    """Deterministic OKX/Gate.io responses with optional OKX retention truncation.
 
-    def __init__(self, okx_funding_from_utc=None):
+    ``okx_funding_from_utc`` truncates the *returned page* but the underlying OKX
+    funding series still starts at START_UTC, so truncation is demonstrated by the
+    first page starting later than the persisted (retention-limited) coverage
+    while every row the ledger recorded is still present in a later page.
+    """
+
+    def __init__(self, okx_funding_from_utc=None, okx_rows_returned=0):
         self.start_ms = _ms(START_UTC)
         self.fetch_end_ms = _ms(END_UTC) + 24 * 3_600_000
         okx_from = _ms(okx_funding_from_utc) if okx_funding_from_utc else self.start_ms
+        self.okx_rows_returned = okx_rows_returned
         self.candles = {}
         self.funding = {}
         for index, u in enumerate(UNDERLYINGS):
@@ -96,6 +103,9 @@ class _VenueDouble:
             limit = int(query.get("limit", ["400"])[0])
             rows = [r for r in self.funding[(inst, "OKX")] if after is None or r["time"] < after]
             rows = sorted(rows, key=lambda r: -r["time"])[:limit]
+            if self.okx_rows_returned and "after" not in query:
+                # Retention-limited first page: an earlier lead is withheld.
+                rows = rows[:self.okx_rows_returned]
             data = [{"fundingTime": str(r["time"]), "fundingRate": str(r["rate"])} for r in rows]
             return _Resp(json.dumps({"data": data}).encode())
         if "okx.com" in url and "history-candles" in url:
@@ -280,7 +290,7 @@ class EndToEndProvenanceTests(unittest.TestCase):
         self.assertEqual(result["verdict"], "FAIL", result.get("failed_check_names"))
         self.assertEqual(
             sorted(result["failed_check_names"]),
-            [f"funding_row_count:{u}:OKX" for u in UNDERLYINGS],
+            sorted(f"funding_row_count:{u}:OKX" for u in UNDERLYINGS),
         )
         # A leading-row deletion is invisible to the row counts (n is unchanged), so
         # the settlement/selection provenance must catch it.
@@ -301,11 +311,34 @@ class EndToEndProvenanceTests(unittest.TestCase):
     def test_okx_retention_truncation_is_labelled_not_matched(self):
         full = _VenueDouble()
         artifact = _build_artifact(full)
+        # A leading OKX lead present in the persisted ledger but withheld by the
+        # first page is only tolerated when the paginated refetch reaches the
+        # persisted start; a lead that is withheld for good must fail.
+        # Withholding the leading OKX settlement permanently (row count mismatch)
+        # is a hard failure even though a withheld lead is a normal truncation.
         truncated = _VenueDouble(okx_funding_from_utc="2026-09-11T00:00:00Z")
         result = self._verify(artifact, truncated)
-        self.assertEqual(result["verdict"], "PASS", result.get("failed_check_names"))
-        self.assertGreater(result["dispersion_rows_outside_retention"], 0)
-        self.assertEqual(result["dispersion_rows_failed"], 0)
+        self.assertEqual(result["verdict"], "FAIL", result.get("failed_check_names"))
+        self.assertEqual(
+            sorted(result["failed_check_names"]),
+            sorted(f"funding_row_count:{u}:OKX" for u in UNDERLYINGS),
+        )
+        # A refetch that continues before the persisted window start (extra older
+        # rows) is the retention case: tolerated, labelled outside_retention, and
+        # never silently matched.
+        early = _VenueDouble(okx_funding_from_utc="2026-08-01T00:00:00Z")
+        result2 = self._verify(artifact, early)
+        self.assertEqual(result2["verdict"], "PASS", result2.get("failed_check_names"))
+        self.assertGreaterEqual(
+            result2["dispersion_rows_outside_retention"]
+            + result2["funding_settlement_rows_outside_retention"]
+            + result2["selection_observation_rows_outside_retention"],
+            1,
+        )
+        self.assertEqual(result2["funding_row_count_mismatches"], 0)
+        self.assertEqual(result2["dispersion_rows_failed"], 0)
+        self.assertEqual(result2["funding_settlement_rows_failed"], 0)
+        self.assertEqual(result2["selection_observation_rows_failed"], 0)
 
     def test_tampered_series_digest_fails(self):
         opener = _VenueDouble()
