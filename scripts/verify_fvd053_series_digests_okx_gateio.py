@@ -37,7 +37,9 @@ from verify_fvd053_series_digests import (
     selection_observation_checks,
 )
 from verify_okx_gateio_overlap_gate import (
+    FUNDING_INTERVAL_HOURS,
     GATE_CONTRACT,
+    GATE_FUNDING_JITTER_TOLERANCE_SECONDS,
     OKX_INST_ID,
     UNDERLYINGS,
     fetch_gate_candles,

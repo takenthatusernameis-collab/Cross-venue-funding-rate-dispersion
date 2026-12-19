@@ -413,7 +413,7 @@ class CandleWindowOverrideTests(unittest.TestCase):
                         "Hyperliquid": self.market.observations(
                             hl, 1.0, "2023-11-10T23:00:00", "2023-11-12T23:00:00"),
                         "OKX": self.market.observations(
-                            okx, 8.0, "2023-11-10T23:00:00", "2023-11-12T23:00:00"),
+                            self.market.okx_rows(), 8.0, "2023-11-10T23:00:00", "2023-11-12T23:00:00"),
                     },
                 }
             },
@@ -663,7 +663,7 @@ class SelectionObservationTests(unittest.TestCase):
                         "Hyperliquid": self.market.observations(
                             hl, 1.0, "2023-11-10T23:00:00", "2023-11-12T23:00:00"),
                         "OKX": self.market.observations(
-                            okx, 8.0, "2023-11-10T23:00:00", "2023-11-12T23:00:00"),
+                            self.market.okx_rows(), 8.0, "2023-11-10T23:00:00", "2023-11-12T23:00:00"),
                     },
                 }
             },
