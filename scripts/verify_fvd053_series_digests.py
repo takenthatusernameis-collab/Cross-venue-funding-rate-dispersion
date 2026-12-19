@@ -670,6 +670,7 @@ def selection_observation_checks(
     retention_truncated: dict[tuple[str, str], bool] | None = None,
     venues: tuple[str, ...] = ("Hyperliquid", "OKX"),
     venue_intervals: dict[str, float] | None = None,
+    candle_window_end_utc: str | None = None,
 ) -> dict:
     """Verify each selected signal window's recorded funding observations and dispersion.
 
@@ -807,6 +808,7 @@ def verify(
     venues: tuple[str, ...] | None = None,
     venue_intervals: dict[str, float] | None = None,
     retention_venue: str | None = None,
+    candle_window_end_utc: str | None = None,
 ) -> dict:
     """Verify a frozen anchor ledger against refetched free public series.
 
@@ -816,11 +818,18 @@ def verify(
     OKX|Gate.io ledger passes ``venues=("OKX", "Gate.io")`` and
     ``venue_intervals={"OKX": 8.0, "Gate.io": 8.0}`` without weakening the
     tolerance-0 comparison.
+
+    ``candle_window_end_utc`` optionally overrides the candle fetch end used for
+    the digest/provenance windows (defaults to the artifact's ``fetch_end_utc``).
+    It is used by the bounded OKX|Gate.io provenance run, whose candles were
+    fetched through ``2026-11-29T08:00Z`` while the funding series ends at
+    ``2026-11-28T08:00Z``; the artifact's settlement and selection evidence must
+    therefore not demand funding beyond that funding boundary.
     """
     artifact = json.loads(artifact_path.read_text(encoding="utf-8"))
     recorded = artifact.get("series_digests") or {}
     start_ms = utc_ms(artifact["window_start_utc"])
-    end_ms = utc_ms(artifact["fetch_end_utc"])
+    candle_end_ms = utc_ms(candle_window_end_utc or artifact["fetch_end_utc"])
     targets = underlyings or list(recorded)
     venues = venues or ("Hyperliquid", "OKX")
     venue_intervals = dict(venue_intervals or {"Hyperliquid": 1.0, "OKX": 8.0})
@@ -837,11 +846,11 @@ def verify(
             candles_fn, funding_fn = _venue_fetcher(venue)
             if venue == "OKX":
                 inst_id = (OKX_INST_ID or {}).get(u)
-                candles, meta = candles_fn(inst_id, start_ms, end_ms)
-                funding, funding_meta = funding_fn(inst_id, start_ms, end_ms)
+                candles, meta = candles_fn(inst_id, start_ms, candle_end_ms)
+                funding, funding_meta = funding_fn(inst_id, start_ms, candle_end_ms)
             else:
-                candles, meta = candles_fn(u, start_ms, end_ms)
-                funding, funding_meta = funding_fn(u, start_ms, end_ms)
+                candles, meta = candles_fn(u, start_ms, candle_end_ms)
+                funding, funding_meta = funding_fn(u, start_ms, candle_end_ms)
             if venue == "Gate.io":
                 # Gate.io returns newest-first; the canonical digest and all
                 # index-based lookups require an ascending time order, so apply
@@ -855,6 +864,20 @@ def verify(
             funding_by_venue[(u, venue)] = funding
             retention_truncated[(u, venue)] = bool(funding_meta.get("stop_reason") == "page_not_full")
 
+        # The recorded candle digests are computed over the bounded candle
+        # window (which may end before the funding window). Funding rows beyond
+        # that boundary are excluded from the refetched series so that no
+        # settlement outside the bounded provenance window is demanded.
+        for venue in venues:
+            funding_rows = fetched[venue][1]
+            if funding_rows and int(funding_rows[-1]["time"]) > candle_end_ms:
+                funding_rows[:] = [
+                    row for row in funding_rows if int(row["time"]) <= candle_end_ms
+                ]
+            candles_by_venue[(u, venue)] = [
+                row for row in candles_by_venue[(u, venue)]
+                if int(row["time"]) <= candle_end_ms
+            ]
         per_venue = {}
         for venue, (candles, funding, cmeta, fmeta) in fetched.items():
             recomputed = canonical_digest(candles)
@@ -920,6 +943,7 @@ def verify(
         retention_truncated,
         venues=venues,
         venue_intervals=venue_intervals,
+        candle_window_end_utc=candle_window_end_utc,
     )
     verdict = (
         "PASS"
@@ -930,6 +954,9 @@ def verify(
         and selection["all_matched"]
         else "FAIL"
     )
+    # Funding beyond the bounded candle window must not be demanded for the
+    # settlement/selection evidence either; the truncation above already applies
+    # to the shared series, so no further filtering is needed here.
     return {
         "schema_version": "fvd053-series-digest-verification-v1",
         "run_type": "SOURCE_REPRODUCIBILITY_VERIFICATION",
@@ -982,6 +1009,7 @@ def verify(
         "venue_pair": list(venues),
         "venue_funding_interval_hours": dict(venue_intervals),
         "retention_venue": retention_venue,
+        "candle_window_end_utc_used": candle_window_end_utc or artifact["fetch_end_utc"],
         "economic_claim": False,
         "limitations": [
             "Coverage/provenance verification only: no signal, outcome, or performance metric is computed.",
@@ -992,6 +1020,10 @@ def verify(
             "Funding row counts are reported separately from the candle digests because OKX publishes a rolling "
             "~3-month funding history: rows older than the retention boundary cannot be refetched even though they "
             "remain persisted in the target artifact's settlement and selection evidence.",
+            "When --candle-window-end-utc is supplied, that date bounds the candle window used for the recorded "
+            "candle digests and execution-price/selection provenance; any funding rows beyond it are excluded from "
+            "the refetched series before settlement and selection checks (a run whose evidence needs funding beyond "
+            "that boundary therefore reports a mismatch rather than silently inventing a settlement).",
             "Funding settlement checks compare each recorded venue/side/settlement-timestamp rate, interval, 8h "
             "normalization and cash flow against refetched rows with tolerance 0. Settlements older than a venue's "
             "refetched history are labelled outside_retention only when the fetch itself proves truncation "
@@ -1044,6 +1076,14 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="venue whose truncated funding history should be labelled outside_retention",
     )
+    parser.add_argument(
+        "--candle-window-end-utc",
+        default=None,
+        help=(
+            "optional override of the candle fetch end for digest/provenance "
+            "windows (defaults to the artifact's fetch_end_utc)"
+        ),
+    )
     args = parser.parse_args(argv)
 
     parsed_venues = tuple(args.venues) if args.venues else None
@@ -1057,6 +1097,7 @@ def main(argv: list[str] | None = None) -> int:
         parsed_venues,
         parsed_intervals,
         args.retention_venue,
+        args.candle_window_end_utc,
     )
     Path(args.output).write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     execution = result["execution_price_provenance"]
