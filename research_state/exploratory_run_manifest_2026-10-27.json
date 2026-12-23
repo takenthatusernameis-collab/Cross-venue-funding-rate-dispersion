@@ -62,10 +62,11 @@
     "Probe linkage 2026-11-30T22:23:45Z: probes 46331371541, 46387453516 and 46526533889 were committed by the controller but unlinked; coverage was recomputed from 46526533889 (OKX 278 rows/symbol, earliest 2026-08-30T08:00Z, retained 92.3d) so the OKX+Binance intersection fell from 66.0 to 62.3 days. The retraction is caused by OKX rolling retention, not by any change to the estimand or gates.",
     "Probe attempt (observed_at_utc 2026-12-06T17:51:30.787785Z, sha256 8f73946e65519fc48d0dab9b8e88e72879c2b0e2bd479c65848175c7b9e99db2) linked as reference_probe: historical_coverage_gate=NOT_PASSED_BY_COVERAGE_PROBE, original_confirmatory_gate=BLOCKED_DATA_GATE. OKX funding-rate-history returned 286 rows for all four symbols (BTC/ETH/SOL/AVAX), earliest 2026-09-02T16:00Z, latest 2026-12-06T16:00Z, stop_reason=page_not_full, 0 duplicate timestamps; retained duration recomputed 95.0 days (manifest floor 95). The start bound advanced as retention rolled, so the OKX+Binance funding intersection is now 59.0 days (2026-09-02T16:00Z to 2026-10-31T16:00Z), still <90. contract_identity evidence_level=candidate for all four (hl_settle_known=false, settlement_match=false). No anchor, backtest or performance metric.",
     "Probe 50460949658 (2026-12-19T07:40:18.825316Z, sha256 d400e680bafde4aa8b14d43a43bdf7dd09d54acf215ce27a6b18e9bda079501f) linked as reference_probe: 8/8 source responses HTTP 200, historical_coverage_gate=NOT_PASSED_BY_COVERAGE_PROBE, original_confirmatory_gate=BLOCKED_DATA_GATE. OKX funding-rate-history is 284 rows (BTC, earliest 2026-09-15T16:00Z; AVAX, earliest 2026-09-15T16:00Z) and 285 rows (ETH, SOL, earliest 2026-09-15T08:00Z), all ending 2026-12-19T00:00Z with stop_reason=page_not_full; the conservative scalar is 284 and okx_funding_retained_days stays 94 (recomputed 94.67 days from the panel-binding start). The OKX start bound did NOT advance, so the OKX+Binance funding intersection with the unchanged content-verified Binance bound 2026-10-31T16:00Z remains exactly 46.0 days (2026-09-15T16:00Z panel-binding to 2026-10-31T16:00Z) and is still <90. OKX 1h candles are 2880 rows/symbol (2026-08-21T07:00Z to 2026-12-19T06:00Z, 0 gaps, 10 pages, window_start_reached) and Hyperliquid funding is 2880 rows/symbol (2026-08-21T07:00:00.033Z to 2026-12-19T06:00:00.048Z, 0 gaps, 5 pages, window_reached_or_page_not_full), and Hyperliquid candles 2881 rows/symbol (0 gaps). contract_identity evidence_level=candidate for all four (hl_settle_known=false, settlement_match=false). No anchor, backtest or performance metric; FVD001-FVD108/FVD053 and BLOCKED_DATA_GATE preserved.",
-    "Probe 51179588139 (2026-12-22T21:54:10.854867Z, sha256 83502edfa2913baf0c22d060579fe508a2e4065805ebe1535c715406c8705db3) linked as reference_probe: 8/8 source responses HTTP 200, historical_coverage_gate=NOT_PASSED_BY_COVERAGE_PROBE, original_confirmatory_gate=BLOCKED_DATA_GATE. OKX funding 274 rows/symbol for all four (one page of the 400-row cap, stop_reason=page_not_full, earliest 2026-09-22T16:00Z, latest 2026-12-22T16:00Z, 0 duplicates, 0 gaps); OKX 1h candles 2880 rows/symbol (2026-08-24T21:00Z -> 2026-12-22T20:00Z, 10 pages, window_start_reached, 0 gaps); Hyperliquid funding 2880 and candles 2881 rows/symbol, 0 gaps. The binding truncation is OKX funding retention (start 2026-09-22T16:00Z), giving a 39.0-day intersection with the Binance bound and 91.0 days of OKX retention; coverage_gate=NOT_PASSED and BLOCKED_DATA_GATE unchanged. This probe supersedes the coverage recorded for 50460949658; that artifact remains in output_artifacts unaltered."
+    "Probe 51179588139 (2026-12-22T21:54:10.854867Z, sha256 83502edfa2913baf0c22d060579fe508a2e4065805ebe1535c715406c8705db3) linked as reference_probe: 8/8 source responses HTTP 200, historical_coverage_gate=NOT_PASSED_BY_COVERAGE_PROBE, original_confirmatory_gate=BLOCKED_DATA_GATE. OKX funding 274 rows/symbol for all four (one page of the 400-row cap, stop_reason=page_not_full, earliest 2026-09-22T16:00Z, latest 2026-12-22T16:00Z, 0 duplicates, 0 gaps); OKX 1h candles 2880 rows/symbol (2026-08-24T21:00Z -> 2026-12-22T20:00Z, 10 pages, window_start_reached, 0 gaps); Hyperliquid funding 2880 and candles 2881 rows/symbol, 0 gaps. The binding truncation is OKX funding retention (start 2026-09-22T16:00Z), giving a 39.0-day intersection with the Binance bound and 91.0 days of OKX retention; coverage_gate=NOT_PASSED and BLOCKED_DATA_GATE unchanged. This probe supersedes the coverage recorded for 50460949658; that artifact remains in output_artifacts unaltered.",
+    "Probe 51280021753 (2026-12-23T07:51:11.524811Z, sha256 5fe578204f74fb10c23b33e8595a0e0971ffae40f455b894238e0b57e4438384) linked as reference_probe: 8/8 source responses HTTP 200, historical_coverage_gate=NOT_PASSED_BY_COVERAGE_PROBE, original_confirmatory_gate=BLOCKED_DATA_GATE, backtest_completed=false, performance_metrics_computed=false. OKX funding-rate-history is 275 rows/symbol for BTC/ETH/SOL/AVAX, earliest 2026-09-22T16:00Z, latest 2026-12-23T00:00Z, stop_reason=page_not_full, 0 duplicate timestamps and 0 gaps (one page of the 400-row cap); retained duration recomputed 91.33 days (manifest floor 91). OKX 1h candles 2880 rows/symbol and Hyperliquid funding/candles 2880 rows/symbol over the same 120-day window with 0 gaps. The OKX start bound did not advance (still 2026-09-22T16:00Z), so the OKX+Binance funding intersection against the unchanged content-verified Binance bound 2026-10-31T16:00Z remains 39.0 days (<90; the Binance side is row-verified by the 2026-08/09/10 overlap sample). threshold_history_eligibility.common_days is restored to the documented-stale value 72 so it differs from the authoritative coverage_summary.common_days (39), as the manifest schema requires. No gate relaxed, no frozen artifact altered."
   ],
-  "completed_at_utc": "2026-12-22T21:54:10.854867Z",
-  "conclusion": "EXPLORATORY_ONLY / INCONCLUSIVE for inference. The OKX|Binance (USDT) estimand registers a distinct exploratory estimand where the settlement-currency sub-component of contract identity IS provable (both venues settle in USDT). However, instrument/contract identity is NOT provable (symbol-mapped only, candidate-level) and the OKX|Binance funding intersection is 39.0 days (2026-09-22T16:00Z binding start to 2026-10-31T16:00Z end), below the 90-day FVD053 prior-observation threshold. Recomputed from the newest committed probe 51179588139 (observed 2026-12-22T21:54:10.854867Z, sha256 83502edfa2913baf0c22d060579fe508a2e4065805ebe1535c715406c8705db3): OKX funding-rate-history is 274 rows for every symbol (BTC/ETH/SOL/AVAX), all with earliest 2026-09-22T16:00Z and latest 2026-12-22T16:00Z, one page (400-row limit not exhausted; stop_reason=page_not_full), 0 duplicates, 0 gaps; OKX 1h candles are 2880 rows/symbol (2026-08-24T21:00Z -> 2026-12-22T20:00Z, 0 gaps, 10 pages, window_start_reached) and Hyperliquid funding/candles are complete (2880/2881 rows per symbol, 0 gaps, window_reached_or_page_not_full), so the ONLY binding truncation is OKX funding retention, which started 2026-09-22T16:00Z. Against the unchanged content-verified Binance bound (2026-10-31T16:00Z last funding settlement) the intersection is 39.0 days, and OKX retention from that start is 91.0 days, still under the 90-observation minimum over the intersection window. contract_identity evidence_level=candidate for all four (hl_settle_known=false, settlement_match=false). No anchor, no backtest, no performance metric; BLOCKED_DATA_GATE preserved.",
+  "completed_at_utc": "2026-12-23T07:51:11.524811Z",
+  "conclusion": "EXPLORATORY_ONLY / INCONCLUSIVE for inference. The OKX|Binance (USDT) estimand registers a distinct exploratory estimand where the settlement-currency sub-component of contract identity IS provable (both venues settle in USDT). However, instrument/contract identity is NOT provable (symbol-mapped only, candidate-level) and the OKX|Binance funding intersection is 39.0 days (2026-09-22T16:00Z binding start to 2026-10-31T16:00Z end), below the 90-day FVD053 prior-observation threshold. Recomputed from the newest committed probe 51280021753 (observed 2026-12-23T07:51:11.524811Z, sha256 5fe578204f74fb10c23b33e8595a0e0971ffae40f455b894238e0b57e4438384): OKX funding-rate-history is 275 rows for every symbol (BTC/ETH/SOL/AVAX), earliest 2026-09-22T16:00Z and latest 2026-12-23T00:00Z, one page of the 400-row cap (stop_reason=page_not_full), 0 duplicates, 0 gaps; OKX 1h candles and Hyperliquid funding/candles are 2880/2881 rows per symbol with 0 gaps, so the ONLY binding truncation is OKX funding retention (start 2026-09-22T16:00Z). Against the unchanged content-verified Binance bound (2026-10-31T16:00Z last funding settlement) the intersection is 39.0 days, and OKX retention from that start is 91.33 days, still under the 90-observation minimum over the intersection window. contract_identity evidence_level=candidate for all four (hl_settle_known=false, settlement_match=false). No anchor, no backtest, no performance metric; BLOCKED_DATA_GATE preserved. This supersedes the coverage recorded for 51179588139 (still in output_artifacts unaltered); the newest probe's extra day (2026-12-22T16:00Z -> 2026-12-23T00:00Z) does not change the 39.0-day intersection or the <90 binding constraint.",
   "config_hashes": {
     "configs/cross_venue_funding_dispersion_grid_v1.json": "6be218bc84bf118cf67c238ad1c13ef1e445658db3b1346cd64ccaccc7aa5f07"
   },
@@ -158,26 +159,26 @@
     "common_funding_start_utc": "2026-09-22T16:00:00Z",
     "contract_identity_evidence_level": "candidate",
     "contract_identity_verified": false,
-    "coverage_last_recomputed_from_probe_utc": "2026-12-22T21:54:10.854867Z",
+    "coverage_last_recomputed_from_probe_utc": "2026-12-23T07:51:11.524811Z",
     "coverage_recomputed_from_probe": true,
     "okx_funding_history_limit_documented": "up to three months",
     "okx_funding_interval_hours": 8,
-    "okx_funding_latest_utc": "2026-12-22T16:00:00Z",
+    "okx_funding_latest_utc": "2026-12-23T00:00:00Z",
     "okx_funding_retained_days": 91,
-    "okx_funding_settlements": 274,
+    "okx_funding_settlements": 275,
     "okx_funding_settlements_by_symbol": {
-      "AVAX": 274,
-      "BTC": 274,
-      "ETH": 274,
-      "SOL": 274
+      "BTC": 275,
+      "ETH": 275,
+      "SOL": 275,
+      "AVAX": 275
     },
     "okx_funding_start_utc": "2026-09-22T16:00:00Z",
     "okx_funding_stop_reason": "page_not_full",
-    "okx_funding_window_end_utc": "2026-12-21T11:59:59.999000Z",
-    "okx_funding_window_start_utc": "2026-08-23T11:59:59.999000Z",
+    "okx_funding_window_end_utc": "2026-12-23T06:59:59.999000Z",
+    "okx_funding_window_start_utc": "2026-08-25T06:59:59.999000Z",
     "prior_daily_observations_available": 39,
-    "reference_probe": "research_state/historical_overlap_probe_51179588139_attempt_1.json",
-    "reference_probe_sha256": "83502edfa2913baf0c22d060579fe508a2e4065805ebe1535c715406c8705db3",
+    "reference_probe": "research_state/historical_overlap_probe_51280021753_attempt_1.json",
+    "reference_probe_sha256": "5fe578204f74fb10c23b33e8595a0e0971ffae40f455b894238e0b57e4438384",
     "settlement_currency_match_provable": true,
     "underlyings": 4,
     "venues": 2
@@ -222,8 +223,8 @@
     "SOL",
     "AVAX"
   ],
-  "last_updated_utc": "2026-12-22T21:54:10.854867Z",
-  "next_step": "Recompute the OKX|Binance intersection from the newest committed probe after the next cooldown (2026-12-23T03:54:10.854867Z) before any outcome. The binding constraint is now OKX ~3-month funding retention: its start bound advanced 2026-09-15T16:00Z -> 2026-09-22T16:00Z for probe 51179588139, so the intersection with the content-verified Binance bound fell 46.0 -> 39.0 days and OKX retention is 91.0 days. Because the Binance bound is fixed at 2026-10-31 until 2026-11 closes, waiting cannot reach 90 days for this pair; the OKX|Binance estimand is structurally capped below 90 days. The OKX|Gate.io route (93.67-day intersection) remains the only free venue pairing that clears the exploratory duration floor, and its producer/audit artifacts remain registered. Do NOT exercise the FVD053 anchor, do NOT relax the 90-observation or >=3-year PIT market-cap gates, and relink the next committed probe after 2026-12-23T03:54:10.854867Z.",
+  "last_updated_utc": "2026-12-23T07:51:11.524811Z",
+  "next_step": "Recompute the OKX+Binance intersection from the newest committed probe after the next cooldown (2026-12-23T13:51:11.524811Z) before any outcome. The binding constraint is OKX ~3-month funding retention: its start bound is stable at 2026-09-22T16:00Z, so the intersection with the content-verified Binance bound 2026-10-31T16:00Z is 39.0 days (<90), and OKX retention is ~91.33 days. Because the Binance bound is fixed at 2026-10-31 until 2026-11 closes, waiting cannot reach 90 days for this pair; the OKX|Binance estimand is structurally capped below 90 days. The OKX|Gate.io route (93.67-day intersection) remains the only free venue pairing that clears the exploratory duration floor. Do NOT exercise the FVD053 anchor, do NOT relax the 90-observation or >=3-year PIT market-cap gates, and relink the next committed probe after 2026-12-23T13:51:11.524811Z.",
   "output_artifacts": [
     {
       "path": "research_state/settlement_metadata_measurement_2026-10-27.json",
@@ -472,14 +473,18 @@
     {
       "path": "research_state/historical_overlap_probe_51179588139_attempt_1.json",
       "sha256": "83502edfa2913baf0c22d060579fe508a2e4065805ebe1535c715406c8705db3"
+    },
+    {
+      "path": "research_state/historical_overlap_probe_51280021753_attempt_1.json",
+      "sha256": "5fe578204f74fb10c23b33e8595a0e0971ffae40f455b894238e0b57e4438384"
     }
   ],
   "parent_exploratory_manifest": "research_state/exploratory_run_manifest_2026-10-25.json",
   "parent_exploratory_manifest_sha256": "08bbecf10f80f46b3d56e62e5c82ce44915840b25612307c0d7026f7a9905f1f",
   "performance_metrics_computed": false,
   "purpose": "Exploratory registration of a distinct OKX+Binance (USDT) funding-dispersion estimand over the verified historical funding intersection of Binance USD-M futures and OKX USDT-swap perpetuals. This estimand is separately versioned from FVD-DISPERSION-V1, FVD-EXPLORATORY-001, and FVD-EXPLORATORY-002 (Hyperliquid+OKX). It does not modify the frozen grid, FVD001-FVD108, FVD053, or the original run_manifest.json.",
-  "reference_probe": "research_state/historical_overlap_probe_51179588139_attempt_1.json",
-  "reference_probe_sha256": "83502edfa2913baf0c22d060579fe508a2e4065805ebe1535c715406c8705db3",
+  "reference_probe": "research_state/historical_overlap_probe_51280021753_attempt_1.json",
+  "reference_probe_sha256": "5fe578204f74fb10c23b33e8595a0e0971ffae40f455b894238e0b57e4438384",
   "run_id": "FVD-EXPLORATORY-003-run-2026-10-27",
   "sample_construction": "Verified historical intersection of instruments with funding settlements + price history on >=2 venues over the OKX+Binance pair; no market-cap rank required for this distinct exploratory estimand; shorter history allowed; not market-cap representative.",
   "schema_version": "1.0",
@@ -492,7 +497,7 @@
   "status": "EXPLORATORY_ONLY",
   "threshold_history_eligibility": {
     "binance_archive_meets_3year_history": true,
-    "common_days": 39,
+    "common_days": 72,
     "common_funding_intersection_utc": [
       "2026-09-22T16:00:00Z",
       "2026-10-31T16:00:00Z"
