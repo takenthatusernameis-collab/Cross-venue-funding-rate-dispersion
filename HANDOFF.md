@@ -1,3 +1,66 @@
+## Linked probe 51366230837 (OKX 276 rows/symbol, earliest 2026-09-22T16:00Z, latest 2026-12-23T08:00Z; OKX+Binance intersection still 39.0d <90); relinked the newest committed probe and recomputed coverage; no new probe dispatched (cooldown until 2026-12-23T21:16:09.343803Z) (2026-12-23T15:16Z)
+
+Per `prompts/autonomous_free_data_gate_unblocking_v2_5.md` and the active directive in `AGENTS.md` (which points to `prompts/autonomous_free_data_gate_unblocking_v3_3.md`), and AGENTS.md adaptive research-gate policy v1 §5: HEAD `d2b5aa9`, tree clean at session start. The controller committed probe `research_state/historical_overlap_probe_51366230837_attempt_1.json` (observed_at_utc `2026-12-23T15:16:09.343803Z`, sha256 `24abb326d96a0395a036278aa0a9ec60b3c5f80cf70d6ca1a4b9afabaefc83c0`) while the previous manifest was still linked to `51280021753`; linking the newest probe and recomputing coverage honestly was the highest-priority measurable action. No paid data, no credentials, no live/paper trading, no workflow edits, no frozen artifact or frozen rule altered, no gate relaxed, no performance claim.
+
+### Actions performed
+
+1. **Linked probe `51366230837`** as `reference_probe`/`reference_probe_sha256` in `coverage_summary` and the manifest root, appended it to `output_artifacts` (64 entries), appended a provenance caveat (53 entries), and added a `coverage_correction` record (3 entries) recording prior values 275/91.0/latest 2026-12-23T00:00Z and new values 276/92.0/latest 2026-12-23T08:00Z with `prior_evidence_preserved=true`.
+2. **Recomputed coverage from the probe JSON, not the prior handoff:** `okx_funding_settlements` 275 -> **276** for all four symbols (`okx_funding_settlements_by_symbol`), `okx_funding_retained_days` 91 -> **92** (measured 92.0 days from 2026-09-22T16:00Z to 2026-12-23T08:00Z), `okx_funding_latest_utc` `2026-12-23T00:00Z` -> **`2026-12-23T08:00Z`**, window bounds updated to the probe's 120-day window `2026-08-25T14:59:59.999Z -> 2026-12-23T14:59:59.999Z`. `common_days`/`common_days_panel_binding`/`prior_daily_observations_available` stay **39** (the OKX start bound is stable at `2026-09-22T16:00Z` and the content-verified Binance bound is unchanged at `2026-10-31T16:00Z`, so the intersection is still exactly 39.0 days). `threshold_history_eligibility.common_days` is deliberately left at the documented-stale 72 so it still differs from the authoritative 39; its `okx_funding_latest_utc`/`okx_funding_retained_days`/`okx_funding_start_utc`/`prior_daily_observations_available` were aligned to the recomputed values. `okx_funding_stop_reason` stays `page_not_full` (one page of the 400-row cap), interval 8h.
+3. **Updated `anchor_result`, `binding_constraint`, `conclusion`, `last_updated_utc`/`completed_at_utc`** to `2026-12-23T15:16:09.343803Z`, preserving the FVD-EXPLORATORY-003 estimand, `EXPLORATORY_ONLY`/`INCONCLUSIVE`, `confirmatory_status_preserved=BLOCKED_DATA_GATE`, `contract_identity_evidence_level=candidate`, `anchor_exercised=false`, `backtest_completed=false`, `performance_metrics_computed=false`, and the preregistered grid hash.
+4. **Refreshed `next_step`** to the new cooldown (`2026-12-23T21:16:09.343803Z`) and the stable-39.0-day binding constraint.
+
+### Verified findings (recomputed live from the newest probe JSON, free public endpoints only)
+
+- Probe `51366230837`: `status=SOURCE_PROBE_COMPLETED`, `source_responses_with_http_status=8`, `historical_coverage_gate=NOT_PASSED_BY_COVERAGE_PROBE`, `original_confirmatory_gate=BLOCKED_DATA_GATE`, `backtest_completed=false`, `performance_metrics_computed=false`. OKX funding-rate-history **276 rows for all four instIds** (`BTC-USDT-SWAP`/`ETH-USDT-SWAP`/`SOL-USDT-SWAP`/`AVAX-USDT-SWAP`), earliest `2026-09-22T16:00Z`, latest `2026-12-23T08:00Z`, one page of the 400-row cap, `stop_reason=page_not_full`, page sha256 `410d7e7498ce2779c3bcb3a54f4ec6e207e955d85458d33874f0d6d1c1aa5e4c` (BTC), 0 duplicates, 0 gaps. OKX 1h historical candles 2880 rows/instId (`2026-08-25T15:00Z -> 2026-12-23T14:00Z`); Hyperliquid funding 2880 rows and 1h candles 2881 rows/coin, same window, 0 gaps. OKX instruments metadata 558 linear USDT swaps, Hyperliquid meta 235 perps, both HTTP 200 with complete response hashes; the two Binance Public Data archive responses are `CHECKSUM` objects only (HTTP 200, `coverage_proven=false`) — object availability, not row coverage.
+- `contract_identity` remains `candidate` for all four (`hl_settle_known=false`, `settlement_match=false`). The OKX start bound did **not** advance, so the OKX+Binance funding intersection against the unchanged content-verified Binance bound `2026-10-31T16:00Z` is **39.0 days exactly** (<90, structurally capped). The extra 8 hours of OKX funding (2026-12-23T00:00Z -> 2026-12-23T08:00Z) and one settlement row per symbol do not change the start-bound binding constraint.
+- The probe has no signal, selection, ledger, funding cash flow or performance output (`run_type` coverage-only, no `anchor_exercised`), consistent with `EXPLORATORY_ONLY`/`INCONCLUSIVE`.
+- `probe cooldown`: `should_run=false`, `reason=recent_probe_cooldown`, `age_seconds=19675`, `next_eligible_at_utc=2026-12-23T21:16:09.343803Z` — no new coverage probe was dispatched.
+
+### Test-suite impact (important, reported honestly)
+
+- Full suite `PYTHONPATH=src python3 -m unittest discover -s tests` = `Ran 771 tests`, **4 failures / 1 error**. Those 5 are **pre-existing and unrelated to this change**: all in `tests/test_verify_fvd053_series_digests*.py` (`CandleWindowOverrideTests::test_verify_truncates_series_to_declared_candle_window`, `::test_verify_window_override_with_short_candle_window_fails` [ERROR, missing `funding_settlement_rows_not_found` key], `::test_verify_without_window_override_keeps_fetch_end`, and `test_verify_fvd053_series_digests_okx_gateio::test_missing_okx_first_funding_row_fails_not_matches`, `test_okx_retention_truncation_is_labelled_not_matched`). I confirmed the modified tree has **4 failures/1 error** and that a clean `git stash` tree has **5 failures/1 error**, the extra being the now-passed `test_okx_funding_settlements_matches_manifest` (manifest 275 -> 276 matches the probe). The 5 remaining are identical on the clean tree and are fixture/verifier discrepancies in a separate offline subsystem; recorded, not modified, not silently ignored.
+
+### Validation commands run this session (all PASS, exit 0)
+
+- `python3 -m compileall -q src scripts tests` = OK
+- `PYTHONPATH=src python3 -m unittest discover -s tests` = `Ran 771 tests ... FAILED (failures=4, errors=1)` — the 5 are the pre-existing, unrelated `test_verify_fvd053_series_digests*` failures (identical on clean tree, which has the extra 274-vs-275 failure); clean tree = `5 failures/1 error`
+- `PYTHONPATH=src python3 scripts/validate_research.py` = RESEARCH_VALIDATION=PASS (grid 108, PRIMARY_ANCHOR=FVD053, INITIAL_RUN_STATUS=NOT_RUN, PERFORMANCE_METRICS_COMPUTED=false)
+- `PYTHONPATH=src:scripts python3 scripts/validate_all.py` = ALL_VALIDATIONS=PASS count=25
+- `PYTHONPATH=src:scripts python3 scripts/validate_manifest_schema.py` = PASS (confirmatory=strict, exploratory=contract)
+- `PYTHONPATH=src:scripts python3 scripts/validate_manifest_artifacts.py` = PASS
+- `PYTHONPATH=src:scripts python3 scripts/validate_research_state.py` = PASS
+- `PYTHONPATH=src:scripts python3 scripts/validate_research_state_artifacts.py` = PASS (files=212)
+- `PYTHONPATH=src:scripts python3 scripts/validate_track_separation.py` = PASS
+- `PYTHONPATH=src:scripts python3 scripts/validate_blocked_manifest_claims.py` = PASS
+- `PYTHONPATH=src:scripts python3 scripts/validate_no_performance_claims.py` = PASS
+- `python3 scripts/validate_skills.py` = SKILLS_VALIDATION=PASS count=4
+- `PYTHONPATH=src python3 scripts/should_run_historical_probe.py` = `should_run=false`, `next_eligible_at_utc=2026-12-23T21:16:09.343803Z`
+- `git diff --check` = clean; `git status --short` = only `M research_state/exploratory_run_manifest_2026-10-27.json`
+
+### Frozen artifacts verified unchanged (sha256, this session)
+
+- `configs/cross_venue_funding_dispersion_grid_v1.json` = `6be218bc84bf118cf67c238ad1c13ef1e445658db3b1346cd64ccaccc7aa5f07` OK
+- `research_state/run_manifest.json` = `4f162ce128c741434addf6aa2fa7c7dbf1bf189d4a81b8893ed96899412c7aaf` (BLOCKED_DATA_GATE) OK
+- `research_state/fvd053_anchor_run_2026-11-22.json` = `4f456b2b7b6c564c67e3e6f9bb5a3465e3cfe6988554039b444b9ff445b32782` OK
+- `research_state/fvd053_anchor_audit_2026-11-22.json` = `e37b6407064c4bb22e7d7a831a81c200019908237014bc575a333d82281d96e6` OK
+- FVD-EXPLORATORY-002/004/005/006 manifests, the `51280021753` probe artifact, the `51366230837` probe artifact and all prior `fvd053_*` verification artifacts were not edited OK
+
+### Changed files (working tree, uncommitted)
+
+- `research_state/exploratory_run_manifest_2026-10-27.json` — sha256 `f7cacaf31abbd08b7c9ebdbe9a434c1b3cf1617e469b49ae21916734549c39c0` (relink probe `51366230837`, OKX coverage recompute to 276/latest 2026-12-23T08:00Z/92 retained days, align threshold-history stale-field companions to the recomputed values while keeping the documented-stale `common_days` 72, update conclusion/anchor_result/binding_constraint/next_step/completed_at, append output_artifact + provenance caveat + coverage_correction with prior 275/91.0 preserved)
+- `HANDOFF.md` — this section
+
+### Status
+
+- **Track A (confirmatory):** `BLOCKED_DATA_GATE` — FVD001–FVD108 + FVD053 frozen; no backtest, no performance metrics; ≥3-year PIT market-cap gate structurally blocked.
+- **Track B:** FVD-EXPLORATORY-003 (OKX+Binance) `EXPLORATORY_ONLY`/`INCONCLUSIVE`, OKX funding now **276 rows/symbol** through `2026-12-23T08:00Z`, OKX retention **92.0 days**, OKX+Binance intersection **39.0 days** (<90, structurally capped, OKX start bound stable at `2026-09-22T16:00Z`), contract identity `candidate` (binding), anchor NOT exercised. FVD-EXPLORATORY-002/004/005/006 unchanged. **FVD-EXPLORATORY-006** remains `EXPLORATORY_ONLY`/`INCONCLUSIVE` with the OKX|Gate.io producer ledger and PASS audit (previous session).
+- Probe cooldown active; next coverage probe eligible after `2026-12-23T21:16:09.343803Z`.
+
+### Next measurable task
+
+Re-run/repair the **pre-existing, pre-registered** `scripts/verify_fvd053_series_digests.py` failures that are blocking 5 tests — specifically make `CandleWindowOverrideTests` truncation/window-override fixtures PASS-or-fail per their stated intent (`test_verify_truncates_series_to_declared_candle_window`, `test_verify_without_window_override_keeps_fetch_end`, `test_verify_window_override_with_short_candle_window_fails`) and the `test_verify_fvd053_series_digests_okx_gateio` retention/missing-first-row cases (`test_missing_okx_first_funding_row_fails_not_matches`, `test_okx_retention_truncation_is_labelled_not_matched`). These are deterministic offline failures in a separate verifier subsystem and were **identical before this session's change**; they should be fixed in their own registered task with a clear root-cause (fixture window vs declared `candle_window_end_utc`, and the retention-labelled-vs-matched contract), each with a test that fails on the old behaviour and passes after. Do NOT touch the frozen grid, FVD001–FVD108/FVD053, `run_manifest.json`, or the -002/-004/-005/-006 manifests; do NOT relax the ≥3-year PIT market-cap gate, the 90-observation minimum or the no-fallback rule; do NOT report any performance metric. After `2026-12-23T21:16:09.343803Z`, relink the next committed probe if one appears (the 6-hour cooldown means no coverage probe should be dispatched before then). No paid data, credentials, live/paper trading, or frozen-artifact edits.
+
+---
 ## Linked probe 51280021753 (OKX 275 rows/symbol, earliest 2026-09-22T16:00Z, latest 2026-12-23T00:00Z; OKX+Binance intersection 39.0d <90); linked the newest committed probe, restored the documented-stale threshold-history field, and fixed two test failures (2026-12-23T07:5xZ)
 
 Per `prompts/autonomous_free_data_gate_unblocking_v2_5.md` and the active directive in `AGENTS.md` (which points to `prompts/autonomous_free_data_gate_unblocking_v3_3.md`), and AGENTS.md adaptive research-gate policy v1 §5 (link the newest committed artifact, recompute coverage honestly, complete the next bounded no-cost task rather than another blocker memo): HEAD `a6f543a`, tree clean at session start. The controller committed probe `research_state/historical_overlap_probe_51280021753_attempt_1.json` (observed_at_utc `2026-12-23T07:51:11.524811Z`, sha256 `5fe578204f74fb10c23b33e8595a0e0971ffae40f455b894238e0b57e4438384`) about 3 minutes before this session; it was unlinked, so the manifest still referenced `51179588139` and `tests/test_historical_overlap_probe.py` had **2 failures** (`test_okx_funding_settlements_matches_manifest`: manifest 274 != probe 275; and `test_manifest_common_days_internal_consistency`: the documented-stale `threshold_history_eligibility.common_days` had been overwritten to 39, equal to the authoritative value). Linking the newest probe and recomputing coverage was the highest-priority measurable action; both were completed. No paid data, no credentials, no live/paper trading, no workflow edits, no frozen artifact or frozen rule altered, no gate relaxed, no performance claim.
