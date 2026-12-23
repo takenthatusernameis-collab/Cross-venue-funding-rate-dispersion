@@ -53,6 +53,11 @@ VENUES = ("OKX", "Gate.io")
 VENUE_INTERVALS = {"OKX": 8.0, "Gate.io": 8.0}
 EXPECTED_INTERVALS = {"OKX": 8.0, "Gate.io": 8.0}
 RETENTION_VENUE = "OKX"
+# Bounded probe lead used to observe whether the refetched OKX series covers
+# the persisted funding window start (the rolling ~3-month retention can hide a
+# leading lead, and a permanently truncated refetch drops it). This is a probe
+# window only: it never changes the persisted window, the ledger, or any row.
+RETENTION_PROBE_LEAD_MS = 3 * FUNDING_INTERVAL_HOURS * 3_600_000
 
 
 def _series_checks(
